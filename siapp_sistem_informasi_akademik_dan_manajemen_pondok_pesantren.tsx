@@ -23,17 +23,17 @@ import {
 const STORAGE_KEY = 'siapp_alhikmah_v1';
 
 const ROLES = [
-  { id: 'super_admin', label: 'Super Administrator', email: 'admin@alhikmah.sch.id', name: 'H. Ahmad Fauzi, M.Kom', badge: 'bg-emerald-700 text-white' },
-  { id: 'pengasuh', label: 'Pengasuh / Pimpinan', email: 'pengasuh@alhikmah.sch.id', name: 'KH. Abdul Hamid Manshur', badge: 'bg-amber-600 text-white' },
-  { id: 'kamad', label: 'Kepala Madrasah', email: 'kamad@alhikmah.sch.id', name: 'Dr. H. Sulaiman, M.Pd.I', badge: 'bg-emerald-600 text-white' },
+  { id: 'super_admin', label: 'Super Administrator', email: 'admin@alhikmah.sch.id', name: 'H. Ahmad Fauzi, M.Kom', badge: 'bg-[#141946] text-white' },
+  { id: 'pengasuh', label: 'Pengasuh / Pimpinan', email: 'pengasuh@alhikmah.sch.id', name: 'KH. Abdul Hamid Manshur', badge: 'bg-[#ffea23] text-[#141946]' },
+  { id: 'kamad', label: 'Kepala Madrasah', email: 'kamad@alhikmah.sch.id', name: 'Dr. H. Sulaiman, M.Pd.I', badge: 'bg-[#141946] text-white' },
   { id: 'tu', label: 'Bagian Tata Usaha (TU)', email: 'tu@alhikmah.sch.id', name: 'Siti Aminah, S.Sos', badge: 'bg-teal-600 text-white' },
   { id: 'ustadz', label: 'Ustadz / Ustadzah', email: 'ustadz@alhikmah.sch.id', name: 'Ust. Muhammad Rizqi, S.Pd', badge: 'bg-sky-600 text-white' },
   { id: 'walikelas', label: 'Wali Kelas', email: 'walikelas@alhikmah.sch.id', name: 'Ustzh. Nur Hidayah, S.Ag', badge: 'bg-indigo-600 text-white' },
-  { id: 'tahfidz', label: 'Musyrif Tahfidz', email: 'tahfidz@alhikmah.sch.id', name: 'Ust. Hafidz Al-Mubarok, Lc', badge: 'bg-emerald-800 text-white' },
+  { id: 'tahfidz', label: 'Musyrif Tahfidz', email: 'tahfidz@alhikmah.sch.id', name: 'Ust. Hafidz Al-Mubarok, Lc', badge: 'bg-[#141946] text-white' },
   { id: 'musyrif', label: 'Musyrif Asrama', email: 'musyrif@alhikmah.sch.id', name: 'Ust. Zainal Abidin', badge: 'bg-cyan-700 text-white' },
   { id: 'bendahara', label: 'Bendahara', email: 'bendahara@alhikmah.sch.id', name: 'Hj. Fatimah Az-Zahra, S.E', badge: 'bg-amber-700 text-white' },
   { id: 'wali', label: 'Wali Santri', email: 'wali@alhikmah.sch.id', name: 'Bpk. Hendra Kurniawan', badge: 'bg-slate-700 text-white', linkedStudentId: 's1' },
-  { id: 'santri', label: 'Santri', email: 'santri@alhikmah.sch.id', name: 'Ahmad Rayhan Kurniawan', badge: 'bg-emerald-500 text-white', linkedStudentId: 's1' },
+  { id: 'santri', label: 'Santri', email: 'santri@alhikmah.sch.id', name: 'Ahmad Rayhan Kurniawan', badge: 'bg-[#3b4cca] text-white', linkedStudentId: 's1' },
 ];
 
 const ROLE_MENUS = {
@@ -74,7 +74,7 @@ const NAV_ITEMS = [
 
 const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(Number(n) || 0);
 const getInitials = (name = '') => name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'SA';
-const avatarColors = ['bg-emerald-600','bg-teal-600','bg-amber-600','bg-sky-600','bg-indigo-600','bg-cyan-700','bg-emerald-800'];
+const avatarColors = ['bg-[#141946]','bg-teal-600','bg-amber-600','bg-sky-600','bg-indigo-600','bg-cyan-700','bg-[#141946]'];
 const getAvatarColor = (str = '') => {
   let hash = 0;
   for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
@@ -92,20 +92,20 @@ const exportToCSV = (filename, headers, rows) => {
   URL.revokeObjectURL(url);
 };
 
-// Logo Vektor SVG Orisinal (Kubah, Bintang Delapan & Kitab Terbuka - Emerald & Emas)
+// Logo Vektor SVG Orisinal (Kubah, Bintang Delapan & Kitab Terbuka - Crafto Navy & Electric Yellow)
 const SiappLogo = ({ size = 40, dark = false }) => (
   <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
-    <rect width="64" height="64" rx="16" fill={dark ? '#065f46' : '#059669'} />
-    <path d="M32 7L35.8 14.2L43.8 12.2L41.8 20.2L49 24L41.8 27.8L43.8 35.8L35.8 33.8L32 41L28.2 33.8L20.2 35.8L22.2 27.8L15 24L22.2 20.2L20.2 12.2L28.2 14.2L32 7Z" fill="#f59e0b" fillOpacity="0.22" />
-    <path d="M32 11C23.5 17 20 23.5 20 30H44C44 23.5 40.5 17 32 11Z" fill="#ffffff" />
-    <path d="M32 11V6" stroke="#f59e0b" strokeWidth="2.5" strokeLinecap="round" />
-    <circle cx="32" cy="5.5" r="2.2" fill="#f59e0b" />
+    <rect width="64" height="64" rx="16" fill={dark ? '#1d2468' : '#141946'} stroke={dark ? '#3b4cca' : 'none'} strokeWidth={dark ? '1.5' : '0'} />
+    <path d="M32 7L35.8 14.2L43.8 12.2L41.8 20.2L49 24L41.8 27.8L43.8 35.8L35.8 33.8L32 41L28.2 33.8L20.2 35.8L22.2 27.8L15 24L22.2 20.2L20.2 12.2L28.2 14.2L32 7Z" fill="#ffea23" fillOpacity="0.24" />
+    <path d="M32 11C23.5 17 20 23.5 20 30H44C44 23.5 40.5 17 32 11Z" fill="#ffea23" />
+    <path d="M32 11V6" stroke="#ffea23" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="32" cy="5.5" r="2.2" fill="#ffea23" />
     <path d="M16 35C22.5 35 28.5 37 32 40.5C35.5 37 41.5 35 48 35V49C41.5 49 35.5 51 32 54.5C28.5 51 22.5 49 16 49V35Z" fill="#ffffff" />
-    <path d="M32 40.5V54.5" stroke="#059669" strokeWidth="2" />
-    <path d="M19 39.5C23 39.5 27 40.5 29.5 42.5" stroke="#d97706" strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M45 39.5C41 39.5 37 40.5 34.5 42.5" stroke="#d97706" strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M19 44.5C23 44.5 27 45.5 29.5 47.5" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
-    <path d="M45 44.5C41 44.5 37 45.5 34.5 47.5" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
+    <path d="M32 40.5V54.5" stroke="#141946" strokeWidth="2" />
+    <path d="M19 39.5C23 39.5 27 40.5 29.5 42.5" stroke="#3b4cca" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M45 39.5C41 39.5 37 40.5 34.5 42.5" stroke="#3b4cca" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M19 44.5C23 44.5 27 45.5 29.5 47.5" stroke="#3b4cca" strokeWidth="1.5" strokeLinecap="round" opacity="0.55" />
+    <path d="M45 44.5C41 44.5 37 45.5 34.5 47.5" stroke="#3b4cca" strokeWidth="1.5" strokeLinecap="round" opacity="0.55" />
   </svg>
 );
 
@@ -468,41 +468,45 @@ function createInitialData() {
 }
 
 // ============================================================================
-// KOMPONEN UI REUSABLE
+// KOMPONEN UI REUSABLE (Gaya Crafto Hosting Pricing - Navy, Indigo & Yellow)
 // ============================================================================
 const Card = ({ children, className = '' }) => (
-  <div className={`bg-white rounded-2xl border border-slate-200/80 shadow-sm ${className}`}>{children}</div>
+  <div className={`bg-white rounded-2xl border border-[#e4e8f4] shadow-[0_10px_30px_rgba(20,25,70,0.05)] ${className}`}>{children}</div>
 );
 
-const Badge = ({ children, variant = 'emerald' }) => {
+const Badge = ({ children, variant = 'indigo' }) => {
   const map = {
-    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    amber: 'bg-amber-50 text-amber-700 border-amber-200',
+    emerald: 'bg-[#eef2ff] text-[#2e3a8c] border-[#d2dcfa]',
+    amber: 'bg-[#fff9cc] text-[#141946] border-[#f2dc3c]',
+    yellow: 'bg-[#ffea23] text-[#141946] border-[#f2dc00]',
     rose: 'bg-rose-50 text-rose-700 border-rose-200',
     sky: 'bg-sky-50 text-sky-700 border-sky-200',
-    slate: 'bg-slate-100 text-slate-700 border-slate-200',
-    indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    slate: 'bg-[#f1f4fb] text-[#4b5370] border-[#e1e6f4]',
+    indigo: 'bg-[#eef0fb] text-[#3b4cca] border-[#d4daf6]',
+    navy: 'bg-[#141946] text-white border-[#141946]',
+    success: 'bg-[#f4f6ff] text-[#3b4cca] border-[#d4daf6]',
   };
-  return <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${map[variant] || map.slate}`}>{children}</span>;
+  return <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border tracking-tight ${map[variant] || map.slate}`}>{children}</span>;
 };
 
-const Button = ({ children, onClick, variant = 'primary', size = 'md', type = 'button', className = '', disabled = false }) => {
+const Button = ({ children, onClick = undefined, variant = 'primary', size = 'md', type = 'button' as 'button' | 'submit' | 'reset', className = '', disabled = false }) => {
   const styles = {
-    primary: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm',
-    secondary: 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200',
-    amber: 'bg-amber-500 hover:bg-amber-600 text-white shadow-sm',
+    primary: 'bg-[#141946] hover:bg-[#1f2770] text-white shadow-[0_8px_20px_rgba(20,25,70,0.18)]',
+    yellow: 'bg-[#ffea23] hover:bg-[#f2dc00] text-[#141946] shadow-[0_8px_22px_rgba(255,234,35,0.3)] font-bold',
+    secondary: 'bg-white hover:bg-[#f5f7fc] text-[#141946] border border-[#dce2f2] shadow-xs',
+    amber: 'bg-[#ffea23] hover:bg-[#f2dc00] text-[#141946] shadow-[0_8px_20px_rgba(255,234,35,0.28)] font-bold',
     danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm',
-    ghost: 'bg-transparent hover:bg-slate-100 text-slate-600',
+    ghost: 'bg-transparent hover:bg-[#eef1fa] text-[#4b5370] hover:text-[#141946]',
   };
   const sizes = {
-    sm: 'px-3 py-1.5 text-xs gap-1.5 rounded-lg',
-    md: 'px-4 py-2 text-sm gap-2 rounded-xl',
-    lg: 'px-5 py-2.5 text-sm gap-2 rounded-xl',
+    sm: 'px-3.5 py-1.5 text-xs gap-1.5 rounded-lg',
+    md: 'px-4 py-2.5 text-sm gap-2 rounded-xl',
+    lg: 'px-6 py-3 text-sm gap-2 rounded-xl',
   };
   return (
     <button
       type={type} onClick={onClick} disabled={disabled}
-      className={`inline-flex items-center justify-center font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${styles[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-semibold transition-all duration-200 cursor-pointer active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed ${styles[variant] || styles.primary} ${sizes[size] || sizes.md} ${className}`}
     >
       {children}
     </button>
@@ -512,11 +516,11 @@ const Button = ({ children, onClick, variant = 'primary', size = 'md', type = 'b
 const Modal = ({ open, title, onClose, children, maxWidth = 'max-w-2xl' }) => {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs no-print">
-      <div className={`bg-white rounded-2xl shadow-2xl border border-slate-200 w-full ${maxWidth} max-h-[90vh] flex flex-col overflow-hidden`}>
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70">
-          <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 cursor-pointer"><X className="w-5 h-5" /></button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#11153a]/60 backdrop-blur-xs no-print">
+      <div className={`bg-white rounded-2xl shadow-[0_28px_60px_rgba(17,21,58,0.26)] border border-[#e4e8f4] w-full ${maxWidth} max-h-[90vh] flex flex-col overflow-hidden`}>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#eef1fa] bg-[#f7f9fe]">
+          <h3 className="text-base font-bold text-[#141946] tracking-tight">{title}</h3>
+          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-[#e6ebf7] text-[#646b82] hover:text-[#141946] cursor-pointer"><X className="w-5 h-5" /></button>
         </div>
         <div className="p-6 overflow-y-auto">{children}</div>
       </div>
@@ -525,37 +529,37 @@ const Modal = ({ open, title, onClose, children, maxWidth = 'max-w-2xl' }) => {
 };
 
 const InputField = ({ label, ...props }) => (
-  <div className="space-y-1">
-    {label && <label className="block text-xs font-medium text-slate-700">{label}</label>}
-    <input {...props} className={`w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 bg-white ${props.className || ''}`} />
+  <div className="space-y-1.5">
+    {label && <label className="block text-xs font-semibold text-[#141946]">{label}</label>}
+    <input {...props} className={`w-full px-3.5 py-2.5 text-sm border border-[#dce2f2] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#3b4cca]/20 focus:border-[#3b4cca] bg-white text-[#141946] placeholder:text-[#8c93aa] transition-colors ${props.className || ''}`} />
   </div>
 );
 
 const SelectField = ({ label, children, ...props }) => (
-  <div className="space-y-1">
-    {label && <label className="block text-xs font-medium text-slate-700">{label}</label>}
-    <select {...props} className={`w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 bg-white ${props.className || ''}`}>
+  <div className="space-y-1.5">
+    {label && <label className="block text-xs font-semibold text-[#141946]">{label}</label>}
+    <select {...props} className={`w-full px-3.5 py-2.5 text-sm border border-[#dce2f2] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#3b4cca]/20 focus:border-[#3b4cca] bg-white text-[#141946] transition-colors ${props.className || ''}`}>
       {children}
     </select>
   </div>
 );
 
-const StatCard = ({ title, value, subtitle, icon: Icon, color = 'emerald' }) => {
+const StatCard = ({ title, value, subtitle, icon: Icon, color = 'indigo' }) => {
   const colorMap = {
-    emerald: 'bg-emerald-50 text-emerald-700',
-    amber: 'bg-amber-50 text-amber-700',
+    emerald: 'bg-[#eef0fb] text-[#3b4cca]',
+    amber: 'bg-[#fff6bf] text-[#141946]',
     sky: 'bg-sky-50 text-sky-700',
-    indigo: 'bg-indigo-50 text-indigo-700',
-    rose: 'bg-rose-50 text-rose-700',
+    indigo: 'bg-[#eef0fb] text-[#2e3a8c]',
+    rose: 'bg-rose-50 text-rose-600',
   };
   return (
-    <Card className="p-5 flex items-start justify-between hover:border-emerald-200 transition-colors">
+    <Card className="p-5 flex items-start justify-between hover:-translate-y-0.5 hover:border-[#c8d0ee] hover:shadow-[0_18px_38px_rgba(20,25,70,0.08)] transition-all duration-200">
       <div className="min-w-0">
-        <p className="text-xs font-medium text-slate-500 uppercase tracking-wide truncate">{title}</p>
-        <p className="text-2xl font-bold text-slate-900 mt-1">{value}</p>
-        {subtitle && <p className="text-xs text-slate-500 mt-1">{subtitle}</p>}
+        <p className="text-[11px] font-bold text-[#646b82] uppercase tracking-[0.08em] truncate">{title}</p>
+        <p className="text-2xl font-extrabold text-[#141946] tracking-tight mt-1.5">{value}</p>
+        {subtitle && <p className="text-xs text-[#646b82] mt-1 font-medium">{subtitle}</p>}
       </div>
-      <div className={`p-3 rounded-xl shrink-0 ${colorMap[color] || colorMap.emerald}`}>
+      <div className={`p-3 rounded-xl shrink-0 border border-black/[0.03] ${colorMap[color] || colorMap.indigo}`}>
         <Icon className="w-5 h-5" />
       </div>
     </Card>
@@ -653,7 +657,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex font-sans">
+    <div className="min-h-screen bg-[#f5f7fc] text-[#141946] flex font-sans">
       {/* Stylesheet Print Rapi */}
       <style>{`
         @media print {
@@ -663,18 +667,18 @@ export default function App() {
         }
       `}</style>
 
-      {/* Sidebar Desktop */}
-      <aside className={`no-print hidden lg:flex flex-col bg-emerald-950 text-white transition-all duration-200 shrink-0 ${sidebarOpen ? 'w-64' : 'w-20'}`}>
-        <div className="h-16 flex items-center gap-3 px-4 border-b border-emerald-900/80">
-          <SiappLogo size={36} dark />
+      {/* Sidebar Desktop (Crafto Midnight Navy) */}
+      <aside className={`no-print hidden lg:flex flex-col bg-[#11153a] text-white transition-all duration-200 shrink-0 border-r border-white/5 ${sidebarOpen ? 'w-64' : 'w-20'}`}>
+        <div className="h-[68px] flex items-center gap-3 px-4 border-b border-white/10">
+          <SiappLogo size={38} dark />
           {sidebarOpen && (
             <div className="min-w-0">
-              <div className="font-bold text-sm tracking-wide text-white truncate">SIAPP AL-HIKMAH</div>
-              <div className="text-[11px] text-amber-300 truncate">TA {data.settings.activeYear} • {data.settings.activeSemester}</div>
+              <div className="font-extrabold text-sm tracking-tight text-white truncate">SIAPP AL-HIKMAH</div>
+              <div className="text-[11px] font-semibold text-[#ffea23] truncate">TA {data.settings.activeYear} • {data.settings.activeSemester}</div>
             </div>
           )}
         </div>
-        <nav className="flex-1 overflow-y-auto py-3 px-2.5 space-y-1">
+        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
           {NAV_ITEMS.filter(item => allowedMenus.includes(item.id)).map(item => {
             const Icon = item.icon;
             const isActive = activeMenu === item.id || (item.id === 'master' && activeMenu === 'student_detail' && !['wali','santri'].includes(currentUser.id));
@@ -683,18 +687,18 @@ export default function App() {
                 key={item.id}
                 onClick={() => { setSelectedStudentId(null); setActiveMenu(item.id); }}
                 title={!sidebarOpen ? item.label : ''}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${isActive ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-100/80 hover:bg-emerald-900 hover:text-white'}`}
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer ${isActive ? 'bg-[#ffea23] text-[#141946] font-bold shadow-[0_8px_20px_rgba(255,234,35,0.22)]' : 'text-[#c2c9e6] hover:bg-white/10 hover:text-white'}`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#141946]' : 'text-[#8e98c4]'}`} />
                 {sidebarOpen && <span className="truncate">{item.label}</span>}
               </button>
             );
           })}
         </nav>
-        <div className="p-3 border-t border-emerald-900/80">
+        <div className="p-3 border-t border-white/10">
           <button
             onClick={() => setSidebarOpen(o => !o)}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs text-emerald-200 hover:bg-emerald-900 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-[#b5bee0] hover:bg-white/10 hover:text-white cursor-pointer"
           >
             {sidebarOpen ? <><ChevronLeft className="w-4 h-4" /> Ciutkan Menu</> : <ChevronRight className="w-4 h-4" />}
           </button>
@@ -704,23 +708,24 @@ export default function App() {
       {/* Drawer Sidebar Mobile */}
       {mobileDrawer && (
         <div className="no-print fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-slate-900/60" onClick={() => setMobileDrawer(false)} />
-          <aside className="relative w-72 max-w-[85vw] bg-emerald-950 text-white flex flex-col h-full shadow-2xl">
-            <div className="h-16 flex items-center justify-between px-4 border-b border-emerald-900">
+          <div className="fixed inset-0 bg-[#11153a]/70 backdrop-blur-xs" onClick={() => setMobileDrawer(false)} />
+          <aside className="relative w-72 max-w-[85vw] bg-[#11153a] text-white flex flex-col h-full shadow-2xl">
+            <div className="h-16 flex items-center justify-between px-4 border-b border-white/10">
               <div className="flex items-center gap-2.5">
                 <SiappLogo size={32} dark />
-                <span className="font-bold text-sm">SIAPP AL-HIKMAH</span>
+                <span className="font-extrabold text-sm tracking-tight">SIAPP AL-HIKMAH</span>
               </div>
-              <button onClick={() => setMobileDrawer(false)} className="p-1.5 rounded-lg hover:bg-emerald-900"><X className="w-5 h-5" /></button>
+              <button onClick={() => setMobileDrawer(false)} className="p-1.5 rounded-lg hover:bg-white/10"><X className="w-5 h-5" /></button>
             </div>
             <nav className="flex-1 overflow-y-auto p-3 space-y-1">
               {NAV_ITEMS.filter(item => allowedMenus.includes(item.id)).map(item => {
                 const Icon = item.icon;
+                const isActive = activeMenu === item.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => { setSelectedStudentId(null); setActiveMenu(item.id); setMobileDrawer(false); }}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium ${activeMenu === item.id ? 'bg-emerald-600 text-white' : 'text-emerald-100 hover:bg-emerald-900'}`}
+                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium ${isActive ? 'bg-[#ffea23] text-[#141946] font-bold' : 'text-[#c2c9e6] hover:bg-white/10 hover:text-white'}`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
                     <span>{item.label}</span>
@@ -734,22 +739,32 @@ export default function App() {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
+        {/* Crafto Gradient Promo Utility Bar */}
+        <div className="no-print crafto-promo-bar text-white text-[11px] font-medium px-4 lg:px-6 py-1.5 flex items-center justify-between gap-2">
+          <div className="truncate">
+            Kelola akademik & syahriah pesantren lebih cepat — <span className="font-bold underline decoration-[#ffea23]">TA {data.settings.activeYear} • Semester {data.settings.activeSemester}</span>
+          </div>
+          <div className="hidden sm:flex items-center gap-3 shrink-0 text-white/90">
+            <span>Layanan: {data.settings.phone}</span>
+          </div>
+        </div>
+
         {/* Top Header */}
-        <header className="no-print h-16 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-30">
+        <header className="no-print h-16 bg-white/95 backdrop-blur-md border-b border-[#e4e8f4] px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
-            <button onClick={() => setMobileDrawer(true)} className="lg:hidden p-2 rounded-xl hover:bg-slate-100 text-slate-600"><Menu className="w-5 h-5" /></button>
+            <button onClick={() => setMobileDrawer(true)} className="lg:hidden p-2 rounded-xl hover:bg-[#eef1fa] text-[#141946]"><Menu className="w-5 h-5" /></button>
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-xs text-slate-500">
-                <Home className="w-3.5 h-3.5" />
-                <span>SIAPP</span>
+              <div className="flex items-center gap-2 text-xs text-[#646b82]">
+                <Home className="w-3.5 h-3.5 text-[#3b4cca]" />
+                <span className="font-semibold text-[#141946]">SIAPP</span>
                 <span>/</span>
-                <span className="font-medium text-emerald-700 truncate">
+                <span className="font-bold text-[#3b4cca] truncate">
                   {activeMenu === 'student_detail' ? 'Profil Detail Santri' : (NAV_ITEMS.find(n => n.id === activeMenu)?.label || 'Dashboard')}
                 </span>
               </div>
               <div className="hidden sm:flex items-center gap-2 mt-0.5">
-                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  TA {data.settings.activeYear} • Semester {data.settings.activeSemester}
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#eef0fb] text-[#3b4cca] border border-[#d6dcf6]">
+                  Sistem Terintegrasi • 19 Modul
                 </span>
               </div>
             </div>
@@ -764,7 +779,7 @@ export default function App() {
                   const found = ROLES.find(r => r.id === e.target.value);
                   if (found) handleLogin(found);
                 }}
-                className="text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 rounded-xl px-2.5 py-1.5 cursor-pointer focus:outline-none"
+                className="text-xs font-bold bg-[#fff8bf] text-[#141946] border border-[#f2dc3c] rounded-xl px-3 py-1.5 cursor-pointer focus:outline-none hover:bg-[#ffea23] transition-colors"
                 title="Ganti Role (Demo)"
               >
                 {ROLES.map(r => <option key={r.id} value={r.id}>Demo: {r.label}</option>)}
@@ -773,28 +788,28 @@ export default function App() {
 
             {/* Notifikasi */}
             <div className="relative">
-              <button onClick={() => setNotifOpen(o => !o)} className="relative p-2 rounded-xl hover:bg-slate-100 text-slate-600 cursor-pointer">
+              <button onClick={() => setNotifOpen(o => !o)} className="relative p-2 rounded-xl hover:bg-[#eef1fa] text-[#4b5370] hover:text-[#141946] cursor-pointer transition-colors">
                 <Bell className="w-5 h-5" />
-                {unreadNotifs > 0 && <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500" />}
+                {unreadNotifs > 0 && <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#e83e8c] ring-2 ring-white" />}
               </button>
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden z-50">
-                  <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-                    <span className="text-sm font-semibold">Pusat Notifikasi</span>
+                <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-[0_22px_50px_rgba(20,25,70,0.16)] border border-[#e4e8f4] overflow-hidden z-50">
+                  <div className="px-4 py-3 border-b border-[#eef1fa] flex items-center justify-between bg-[#f7f9fe]">
+                    <span className="text-sm font-bold text-[#141946]">Pusat Notifikasi</span>
                     <button
                       onClick={() => setData(prev => ({ ...prev, notifications: prev.notifications.map(n => ({ ...n, read: true })) }))}
-                      className="text-xs text-emerald-700 hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#3b4cca] hover:underline cursor-pointer"
                     >Tandai semua dibaca</button>
                   </div>
-                  <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
+                  <div className="max-h-72 overflow-y-auto divide-y divide-[#f1f4fb]">
                     {data.notifications.slice(0, 6).map(n => (
-                      <div key={n.id} className={`p-3 text-xs ${n.read ? 'bg-white' : 'bg-emerald-50/50'}`}>
-                        <div className="font-semibold text-slate-800 flex items-center justify-between">
+                      <div key={n.id} className={`p-3 text-xs ${n.read ? 'bg-white' : 'bg-[#f4f6ff]'}`}>
+                        <div className="font-bold text-[#141946] flex items-center justify-between">
                           <span>{n.title}</span>
-                          {!n.read && <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />}
+                          {!n.read && <span className="w-2 h-2 rounded-full bg-[#3b4cca]" />}
                         </div>
-                        <p className="text-slate-600 mt-0.5">{n.message}</p>
-                        <p className="text-slate-400 mt-1 text-[10px]">{n.date}</p>
+                        <p className="text-[#646b82] mt-0.5">{n.message}</p>
+                        <p className="text-[#9198b0] mt-1 text-[10px]">{n.date}</p>
                       </div>
                     ))}
                   </div>
@@ -803,15 +818,15 @@ export default function App() {
             </div>
 
             {/* User Profile */}
-            <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold ${getAvatarColor(currentUser.name)}`}>
+            <div className="flex items-center gap-2.5 pl-2.5 border-l border-[#e4e8f4]">
+              <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold ring-2 ring-[#eef0fb] ${getAvatarColor(currentUser.name)}`}>
                 {getInitials(currentUser.name)}
               </div>
               <div className="hidden sm:block text-left">
-                <div className="text-xs font-semibold text-slate-800 leading-tight max-w-[140px] truncate">{currentUser.name}</div>
-                <div className="text-[11px] text-slate-500 leading-tight">{currentUser.label}</div>
+                <div className="text-xs font-bold text-[#141946] leading-tight max-w-[140px] truncate">{currentUser.name}</div>
+                <div className="text-[11px] text-[#646b82] leading-tight">{currentUser.label}</div>
               </div>
-              <button onClick={() => setCurrentUser(null)} title="Keluar" className="p-2 rounded-xl hover:bg-rose-50 text-slate-500 hover:text-rose-600 cursor-pointer">
+              <button onClick={() => setCurrentUser(null)} title="Keluar" className="p-2 rounded-xl hover:bg-rose-50 text-[#646b82] hover:text-rose-600 cursor-pointer transition-colors">
                 <LogOut className="w-4 h-4" />
               </button>
             </div>
@@ -845,8 +860,8 @@ export default function App() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="no-print fixed bottom-5 right-5 z-[60] flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl border bg-white border-emerald-200 text-slate-800 text-sm font-medium">
-          {toast.type === 'error' ? <AlertCircle className="w-4 h-4 text-rose-600" /> : <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
+        <div className="no-print fixed bottom-5 right-5 z-[60] flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl border bg-white border-[#d4daf6] text-slate-800 text-sm font-medium">
+          {toast.type === 'error' ? <AlertCircle className="w-4 h-4 text-rose-600" /> : <CheckCircle2 className="w-4 h-4 text-[#3b4cca]" />}
           <span>{toast.message}</span>
         </div>
       )}
@@ -870,6 +885,26 @@ function LoginView({ onLogin, settings, showToast, toast }) {
   const [email, setEmail] = useState('admin@alhikmah.sch.id');
   const [password, setPassword] = useState('siapp2026');
   const [forgotMode, setForgotMode] = useState(false);
+  const [roleGroup, setRoleGroup] = useState('inti');
+
+  const coreRoleIds = ['super_admin', 'pengasuh', 'kamad', 'tu', 'bendahara', 'musyrif'];
+  const displayedRoles = roleGroup === 'inti'
+    ? ROLES.filter(r => coreRoleIds.includes(r.id))
+    : ROLES.filter(r => !coreRoleIds.includes(r.id));
+
+  const roleFeatures = {
+    super_admin: ['Akses penuh 19 modul & ERD', 'Kelola pengguna & RBAC', 'Ekspor & backup data demo'],
+    pengasuh: ['Pantau kinerja & arus kas', 'Validasi perizinan & kebijakan', 'Laporan eksekutif real-time'],
+    kamad: ['Kontrol akademik & jadwal', 'Monitoring nilai & rapor', 'Manajemen guru & rombel'],
+    tu: ['Administrasi santri & PSB', 'Master data terpusat', 'Surat & komunikasi wali'],
+    bendahara: ['Kelola syahriah & tagihan', 'Pencatatan pembayaran massal', 'Arus kas masuk & keluar'],
+    musyrif: ['Pemetaan kamar & asrama', 'Perizinan keluar/pulang', 'Rekap kedisiplinan & UKP'],
+    ustadz: ['Presensi formal & diniyah', 'Input nilai & jurnal mengajar', 'Pantau progres kelas'],
+    walikelas: ['Monitoring santri satu kelas', 'Validasi rapor & presensi', 'Komunikasi wali kelas'],
+    tahfidz: ['Catat setoran ziyadah/tahsin', 'Evaluasi tajwid & makhraj', 'Target juz per santri'],
+    wali: ['Pantau progres hafalan anak', 'Cek tagihan syahriah', 'Ajukan izin pulang online'],
+    santri: ['Profil pribadi 16 tab', 'Jadwal pelajaran & tahfidz', 'Riwayat prestasi & izin'],
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -887,84 +922,236 @@ function LoginView({ onLogin, settings, showToast, toast }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
-      {/* Left Brand Panel */}
-      <div className="lg:w-5/12 bg-gradient-to-br from-emerald-950 via-emerald-800 to-emerald-900 text-white p-8 lg:p-12 flex flex-col justify-between">
-        <div className="flex items-center gap-3.5">
-          <SiappLogo size={52} dark />
-          <div>
-            <h1 className="text-xl font-bold tracking-tight">SIAPP</h1>
-            <p className="text-xs text-amber-300 font-medium">{settings.institutionName}</p>
+    <div className="min-h-screen bg-[#f5f7fc] text-[#141946] flex flex-col">
+      {/* Crafto Hosting Top Promo Bar */}
+      <div className="crafto-promo-bar text-white text-xs py-2 px-4">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 font-medium">
+            <Sparkles className="w-3.5 h-3.5 text-[#ffea23]" />
+            <span>Platform terpadu pesantren modern — <strong className="text-[#ffea23]">TA {settings.activeYear} • Semester {settings.activeSemester}</strong></span>
           </div>
+          <span className="text-white/90 hidden sm:inline">Layanan dukungan: {settings.phone}</span>
         </div>
-        <div className="my-10 space-y-4">
-          <Badge variant="amber">Tahun Ajaran {settings.activeYear} • Semester {settings.activeSemester}</Badge>
-          <h2 className="text-2xl lg:text-3xl font-bold leading-snug">
-            Sistem Informasi Akademik & Manajemen Pondok Pesantren
-          </h2>
-          <p className="text-emerald-100/90 text-sm leading-relaxed">
-            "{settings.tagline}"
-          </p>
-          <div className="grid grid-cols-2 gap-3 pt-4 text-xs text-emerald-100">
-            <div className="bg-white/10 rounded-xl p-3 border border-white/10"><div className="font-bold text-amber-300 text-base">11 Role</div>RBAC Terintegrasi</div>
-            <div className="bg-white/10 rounded-xl p-3 border border-white/10"><div className="font-bold text-amber-300 text-base">19 Modul</div>Akademik & Pesantren</div>
-            <div className="bg-white/10 rounded-xl p-3 border border-white/10"><div className="font-bold text-amber-300 text-base">50+ Santri</div>Data Demo Relasional</div>
-            <div className="bg-white/10 rounded-xl p-3 border border-white/10"><div className="font-bold text-amber-300 text-base">16 Tab</div>Profil Santri Terpusat</div>
-          </div>
-        </div>
-        <p className="text-xs text-emerald-200/80">{settings.address} • {settings.phone}</p>
       </div>
 
-      {/* Right Login Panel */}
-      <div className="flex-1 p-6 lg:p-10 flex flex-col justify-center max-w-2xl mx-auto w-full">
-        <Card className="p-6 lg:p-8">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h3 className="text-xl font-bold text-slate-900">{forgotMode ? 'Lupa Password' : 'Masuk ke SIAPP'}</h3>
-              <p className="text-xs text-slate-500 mt-1">{forgotMode ? 'Simulasi pengiriman tautan reset kata sandi' : 'Gunakan akun demo atau klik tombol cepat di bawah'}</p>
+      {/* Crafto Hosting Midnight Navy Hero + Navbar */}
+      <section className="crafto-hero-bg text-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-16 lg:pb-24">
+          {/* Minimalist Crafto Top Navbar */}
+          <header className="flex items-center justify-between gap-4 pb-10 lg:pb-14">
+            <div className="flex items-center gap-3">
+              <SiappLogo size={42} dark />
+              <div>
+                <div className="text-lg font-extrabold tracking-tight leading-none">SIAPP</div>
+                <div className="text-[11px] text-[#c2c9e6] mt-0.5 truncate max-w-[200px] sm:max-w-none">{settings.institutionName}</div>
+              </div>
             </div>
-            {forgotMode && <Button variant="ghost" size="sm" onClick={() => setForgotMode(false)}>Kembali</Button>}
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <InputField label="Alamat Email" type="email" value={email} onChange={e => setEmail(e.target.value)} required />
-            {!forgotMode && (
-              <InputField label="Password" type="password" value={password} onChange={e => setPassword(e.target.value)} required />
-            )}
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-500">Password demo: <strong className="text-emerald-700">siapp2026</strong></span>
-              {!forgotMode && (
-                <button type="button" onClick={() => setForgotMode(true)} className="text-emerald-700 hover:underline font-medium cursor-pointer">Lupa Password?</button>
-              )}
-            </div>
-            <Button type="submit" className="w-full" size="lg">
-              {forgotMode ? 'Kirim Tautan Reset (Simulasi)' : <><LogIn className="w-4 h-4" /> Masuk Aplikasi</>}
+            <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#d4daf5]">
+              <a href="#role-access" className="hover:text-[#ffea23] transition-colors">Akses Role</a>
+              <a href="#highlights" className="hover:text-[#ffea23] transition-colors">Modul</a>
+              <a href="#support-ribbon" className="hover:text-[#ffea23] transition-colors">Bantuan</a>
+            </nav>
+            <Button variant="yellow" size="sm" onClick={() => document.getElementById('role-access')?.scrollIntoView({ behavior: 'smooth' })}>
+              Pilih Role <ArrowRight className="w-3.5 h-3.5" />
             </Button>
-          </form>
+          </header>
 
-          {!forgotMode && (
-            <div className="mt-6 pt-5 border-t border-slate-100">
-              <p className="text-xs font-semibold text-slate-600 mb-3">Login Cepat 1-Klik (Pengujian RBAC 11 Role):</p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {ROLES.map(r => (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => onLogin(r)}
-                    className="text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/70 transition-all cursor-pointer"
-                  >
-                    <div className="text-xs font-semibold text-slate-800 truncate">{r.label}</div>
-                    <div className="text-[10px] text-slate-500 truncate">{r.email}</div>
-                  </button>
+          {/* Hero Grid: Headline + Floating Login Card */}
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#ffea23]">
+                <Shield className="w-3.5 h-3.5" /> 11 Role RBAC • 19 Modul Terintegrasi
+              </span>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.12] tracking-tight text-white">
+                Kelola akademik &amp; manajemen{' '}
+                <span className="crafto-underline">pesantren</span>{' '}
+                lebih andal.
+              </h1>
+              <p className="text-[#c8d0ec] text-sm sm:text-base leading-relaxed max-w-xl">
+                "{settings.tagline}" — satu portal modern untuk data santri, tahfidz, presensi, perizinan asrama, dan keuangan syahriah yang terhubung penuh.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Button variant="yellow" size="lg" onClick={() => document.getElementById('login-card-form')?.scrollIntoView({ behavior: 'smooth' })}>
+                  Mulai Masuk <ArrowRight className="w-4 h-4" />
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => onLogin(ROLES[0])}
+                  className="text-sm font-semibold text-white/90 hover:text-[#ffea23] underline underline-offset-4 cursor-pointer transition-colors"
+                >
+                  Coba demo Super Admin
+                </button>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                {[
+                  { n: '11 Role', l: 'Hak Akses RBAC' },
+                  { n: '19 Modul', l: 'Akademik & Kas' },
+                  { n: '50+ Santri', l: 'Data Relasional' },
+                  { n: '16 Tab', l: 'Profil Terpusat' },
+                ].map(item => (
+                  <div key={item.n} className="bg-white/[0.06] border border-white/10 rounded-xl p-3">
+                    <div className="text-base font-extrabold text-[#ffea23]">{item.n}</div>
+                    <div className="text-[11px] text-[#c2c9e6]">{item.l}</div>
+                  </div>
                 ))}
               </div>
             </div>
-          )}
-        </Card>
+
+            {/* Right Elevated Login Card */}
+            <div className="lg:col-span-5" id="login-card-form">
+              <div className="bg-white text-[#141946] rounded-2xl p-6 sm:p-8 shadow-[0_28px_60px_rgba(0,0,0,0.28)] border border-white/60">
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#3b4cca]">Portal Autentikasi</p>
+                    <h2 className="text-2xl font-extrabold text-[#141946] tracking-tight mt-1">{forgotMode ? 'Lupa Password' : 'Masuk ke SIAPP'}</h2>
+                    <p className="text-xs text-[#646b82] mt-1">{forgotMode ? 'Simulasi kirim tautan reset kata sandi' : 'Gunakan akun demo atau pilih kartu role di bawah'}</p>
+                  </div>
+                  {forgotMode && <Button variant="ghost" size="sm" onClick={() => setForgotMode(false)}>Kembali</Button>}
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <InputField label="Alamat Email" type="email" value={email} onChange={e => setEmail(e.target.value)} required />
+                  {!forgotMode && (
+                    <InputField label="Password" type="password" value={password} onChange={e => setPassword(e.target.value)} required />
+                  )}
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[#646b82]">Password demo: <strong className="text-[#3b4cca]">siapp2026</strong></span>
+                    {!forgotMode && (
+                      <button type="button" onClick={() => setForgotMode(true)} className="text-[#3b4cca] hover:underline font-semibold cursor-pointer">Lupa Password?</button>
+                    )}
+                  </div>
+                  <Button type="submit" variant="yellow" className="w-full" size="lg">
+                    {forgotMode ? 'Kirim Tautan Reset (Simulasi)' : <><LogIn className="w-4 h-4" /> Masuk Aplikasi</>}
+                  </Button>
+                </form>
+
+                <div className="mt-5 pt-4 border-t border-[#eef1fa] flex items-center justify-between text-[11px] text-[#646b82]">
+                  <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Data tersimpan lokal</span>
+                  <span className="font-semibold text-[#141946]">Mode Demo Aktif</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Crafto Floating Overlap Ribbon */}
+      <div className="max-w-5xl w-full mx-auto px-5 -mt-8 relative z-10" id="highlights">
+        <div className="bg-white rounded-2xl border border-[#e4e8f4] shadow-[0_18px_45px_rgba(20,25,70,0.09)] px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-[#141946] font-medium text-center sm:text-left">
+            <button type="button" onClick={() => onLogin(ROLES[0])} className="text-[#3b4cca] font-bold underline underline-offset-2 hover:text-[#141946] cursor-pointer">Akses instan Super Admin</button>{' '}
+            dengan simulasi lengkap 50 santri, tahfidz, rapor, dan tagihan syahriah.
+          </p>
+          <Button variant="yellow" size="sm" onClick={() => onLogin(ROLES.find(r => r.id === 'bendahara') || ROLES[0])} className="shrink-0">
+            Cek Keuangan <ArrowRight className="w-3.5 h-3.5" />
+          </Button>
+        </div>
       </div>
+
+      {/* Crafto Pricing-Style Role Cards Section with Pill Toggle */}
+      <section className="max-w-7xl w-full mx-auto px-5 sm:px-8 py-16 lg:py-20" id="role-access">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#3b4cca]">Akses Multi-Role Sederhana</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#141946] tracking-tight mt-2">
+            Login cepat untuk setiap peran
+          </h2>
+          <p className="text-sm text-[#646b82] mt-2">Pilih kelompok pengguna di bawah untuk menguji antarmuka RBAC secara langsung.</p>
+
+          {/* Crafto Pill Toggle (Monthly / Annually style) */}
+          <div className="inline-flex items-center p-1.5 mt-7 rounded-full bg-white border border-[#e4e8f4] shadow-sm">
+            <button
+              type="button"
+              onClick={() => setRoleGroup('inti')}
+              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${roleGroup === 'inti' ? 'bg-[#141946] text-white shadow-sm' : 'text-[#646b82] hover:text-[#141946]'}`}
+            >
+              Manajemen Inti (6)
+            </button>
+            <button
+              type="button"
+              onClick={() => setRoleGroup('akademik')}
+              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${roleGroup === 'akademik' ? 'bg-[#141946] text-white shadow-sm' : 'text-[#646b82] hover:text-[#141946]'}`}
+            >
+              <span>Akademik &amp; Wali (5)</span>
+              <span className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold ${roleGroup === 'akademik' ? 'bg-[#ffea23] text-[#141946]' : 'bg-[#eef0fb] text-[#3b4cca]'}`}>RBAC</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 3-Column Elevated Pricing-Style Cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {displayedRoles.map((r, idx) => {
+            const featured = idx === 1;
+            return (
+              <div
+                key={r.id}
+                className={`rounded-2xl p-7 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 ${featured ? 'bg-[#141946] text-white border-2 border-[#3b4cca] shadow-[0_24px_50px_rgba(20,25,70,0.22)] relative' : 'bg-white text-[#141946] border border-[#e4e8f4] shadow-[0_12px_35px_rgba(20,25,70,0.05)] hover:border-[#c2ccf0]'}`}
+              >
+                {featured && (
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#ffea23] text-[#141946] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                    Rekomendasi Uji
+                  </span>
+                )}
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className={`text-xs font-bold uppercase tracking-[0.08em] ${featured ? 'text-[#ffea23]' : 'text-[#3b4cca]'}`}>
+                      Role #{ROLES.findIndex(x => x.id === r.id) + 1}
+                    </span>
+                    <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${featured ? 'bg-white/10 text-[#d8def5]' : 'bg-[#eef0fb] text-[#2e3a8c]'}`}>
+                      {(ROLE_MENUS[r.id] || []).length} Menu
+                    </span>
+                  </div>
+                  <h3 className={`text-xl font-extrabold tracking-tight ${featured ? 'text-white' : 'text-[#141946]'}`}>{r.label}</h3>
+                  <p className={`text-xs mt-1 truncate ${featured ? 'text-[#c2c9e6]' : 'text-[#646b82]'}`}>{r.email}</p>
+
+                  <div className={`my-5 py-4 border-y ${featured ? 'border-white/10' : 'border-[#eef1fa]'}`}>
+                    <div className={`text-sm font-bold ${featured ? 'text-white' : 'text-[#141946]'}`}>{r.name}</div>
+                    <div className={`text-[11px] mt-0.5 ${featured ? 'text-[#b5bee0]' : 'text-[#646b82]'}`}>Akun simulasi siap pakai</div>
+                  </div>
+
+                  <ul className="space-y-2.5 mb-7">
+                    {(roleFeatures[r.id] || ['Akses penuh sesuai kewenangan']).map((feat, fi) => (
+                      <li key={fi} className={`flex items-center gap-2.5 text-xs ${featured ? 'text-[#dce2f7]' : 'text-[#4b5370]'}`}>
+                        <CheckCircle2 className={`w-4 h-4 shrink-0 ${featured ? 'text-[#ffea23]' : 'text-[#3b4cca]'}`} />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Button
+                  type="button"
+                  variant={featured ? 'yellow' : 'primary'}
+                  className="w-full"
+                  onClick={() => onLogin(r)}
+                >
+                  Masuk sebagai {r.label.split(' ')[0]} <ArrowRight className="w-4 h-4" />
+                </Button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Support Ribbon & Midnight Navy Footer */}
+      <footer className="bg-[#11153a] text-[#b5bee0] mt-auto" id="support-ribbon">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-white/10">
+          <div className="text-center md:text-left">
+            <h3 className="text-lg font-extrabold text-white">Butuh bantuan penggunaan atau reset data simulasi?</h3>
+            <p className="text-xs text-[#b5bee0] mt-1">{settings.address} • {settings.phone}</p>
+          </div>
+          <Button variant="yellow" size="md" onClick={() => onLogin(ROLES[0])}>
+            Buka Panel Admin <ArrowRight className="w-4 h-4" />
+          </Button>
+        </div>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8f98c2]">
+          <span>© 2026 {settings.institutionName} • SIAPP</span>
+          <span>Adopsi sistem desain Crafto Hosting Pricing</span>
+        </div>
+      </footer>
+
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-3 rounded-xl shadow-xl border bg-white border-emerald-200 text-sm">
-          {toast.type === 'error' ? <AlertCircle className="w-4 h-4 text-rose-600" /> : <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-3 rounded-xl shadow-[0_18px_40px_rgba(20,25,70,0.2)] border bg-white border-[#e4e8f4] text-sm font-medium text-[#141946]">
+          {toast.type === 'error' ? <AlertCircle className="w-4 h-4 text-rose-600" /> : <CheckCircle2 className="w-4 h-4 text-[#3b4cca]" />}
           {toast.message}
         </div>
       )}
@@ -976,6 +1163,8 @@ function LoginView({ onLogin, settings, showToast, toast }) {
 // 2. DASHBOARD DINAMIS PER ROLE
 // ============================================================================
 function DashboardView({ data, currentUser, setActiveMenu, openStudentProfile }) {
+  const [periodMode, setPeriodMode] = useState('semester');
+  const [openFaq, setOpenFaq] = useState(0);
   const activeStudents = data.students.filter(s => s.status === 'Aktif').length;
   const newStudents = data.students.filter(s => s.status === 'Baru').length;
   const totalPaid = data.payments.reduce((sum, p) => sum + p.amount, 0);
@@ -1014,7 +1203,7 @@ function DashboardView({ data, currentUser, setActiveMenu, openStudentProfile })
     const childTahfidz = data.tahfidzRecords.filter(t => t.studentId === child.id);
     return (
       <div className="space-y-6">
-        <div className="bg-gradient-to-r from-emerald-800 to-emerald-600 rounded-2xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="crafto-hero-bg rounded-2xl p-6 text-white shadow-[0_18px_40px_rgba(20,25,70,0.16)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-2xl font-bold border border-white/30">
               {getInitials(child.name)}
@@ -1022,7 +1211,7 @@ function DashboardView({ data, currentUser, setActiveMenu, openStudentProfile })
             <div>
               <Badge variant="amber">{currentUser.id === 'wali' ? 'Portal Wali Santri' : 'Portal Pribadi Santri'}</Badge>
               <h2 className="text-xl font-bold mt-1">{child.name}</h2>
-              <p className="text-emerald-100 text-xs">NIS: {child.nis} • {cls?.name} • {room?.name}</p>
+              <p className="text-[#c8d0ec] text-xs">NIS: {child.nis} • {cls?.name} • {room?.name}</p>
             </div>
           </div>
           <Button variant="amber" onClick={() => openStudentProfile(child.id)}>Buka Profil Lengkap (16 Tab)</Button>
@@ -1035,17 +1224,17 @@ function DashboardView({ data, currentUser, setActiveMenu, openStudentProfile })
         </div>
         <div className="grid lg:grid-cols-2 gap-6">
           <Card className="p-5">
-            <h3 className="font-semibold text-slate-900 mb-3">Progres Hafalan Al-Qur'an</h3>
+            <h3 className="font-semibold text-[#141946] mb-3">Progres Hafalan Al-Qur'an</h3>
             <div className="mb-2 flex justify-between text-xs text-slate-600">
               <span>Tercapai: <strong>{child.achievedJuz} Juz</strong></span>
               <span>Target: <strong>{child.targetJuz} Juz</strong></span>
             </div>
             <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-              <div className="h-full bg-emerald-600 rounded-full" style={{ width: `${Math.min(100, (child.achievedJuz / child.targetJuz) * 100)}%` }} />
+              <div className="h-full bg-[#141946] rounded-full" style={{ width: `${Math.min(100, (child.achievedJuz / child.targetJuz) * 100)}%` }} />
             </div>
             <div className="mt-4 space-y-2">
               {childTahfidz.slice(0, 3).map(t => (
-                <div key={t.id} className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs flex justify-between">
+                <div key={t.id} className="p-3 rounded-xl bg-[#f5f7fc] border border-slate-100 text-xs flex justify-between">
                   <div><div className="font-semibold">{t.surah} ({t.ayahStart}-{t.ayahEnd})</div><div className="text-slate-500">{t.type} • {t.date}</div></div>
                   <Badge variant={t.status === 'Diterima' ? 'emerald' : 'amber'}>{t.status}</Badge>
                 </div>
@@ -1053,10 +1242,10 @@ function DashboardView({ data, currentUser, setActiveMenu, openStudentProfile })
             </div>
           </Card>
           <Card className="p-5">
-            <h3 className="font-semibold text-slate-900 mb-3">Pengumuman Terbaru Pesantren</h3>
+            <h3 className="font-semibold text-[#141946] mb-3">Pengumuman Terbaru Pesantren</h3>
             <div className="space-y-3">
               {data.announcements.map(a => (
-                <div key={a.id} className="p-3 rounded-xl border border-slate-100 bg-slate-50/70">
+                <div key={a.id} className="p-3 rounded-xl border border-slate-100 bg-[#f5f7fc]/70">
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="text-xs font-semibold text-slate-800">{a.title}</span>
                     <Badge variant="emerald">{a.category}</Badge>
@@ -1071,114 +1260,280 @@ function DashboardView({ data, currentUser, setActiveMenu, openStudentProfile })
     );
   }
 
+  const faqItems = [
+    {
+      q: 'Bagaimana cara beralih role pengguna untuk pengujian?',
+      a: 'Gunakan dropdown kuning "Demo: Role" di bilah atas untuk langsung melihat dashboard, menu, dan hak akses RBAC berbeda tanpa perlu keluar.'
+    },
+    {
+      q: 'Apakah perubahan data santri, tahfidz, dan pembayaran tersimpan?',
+      a: 'Ya. Seluruh perubahan disimpan otomatis di penyimpanan browser lokal Anda. Gunakan menu Pengaturan untuk mereset kembali ke data demo awal.'
+    },
+    {
+      q: 'Bagaimana alur pencatatan tagihan syahriah massal?',
+      a: 'Buka modul Keuangan & Syahriah lalu klik tombol "Buat Tagihan Massal" untuk menerbitkan tagihan serentak bagi seluruh santri aktif.'
+    }
+  ];
+
+  const multiplier = periodMode === 'tahunan' ? 2 : 1;
+  const overviewCards = [
+    {
+      tier: 'Akademik & Tahfidz',
+      metric: `${periodMode === 'tahunan' ? data.tahfidzRecords.length * 2 : data.tahfidzRecords.length}`,
+      unit: periodMode === 'tahunan' ? 'proyeksi setoran/thn' : 'setoran tercatat',
+      desc: 'Pemantauan setoran Al-Qur’an, jadwal kelas, presensi, dan nilai rapor.',
+      features: [`${data.classes.length} kelas & rombel aktif`, `Rata-rata hafalan ${avgJuz} juz`, `Presensi hari ini ${presentRate}%`],
+      cta: 'Buka Tahfidz & Nilai',
+      target: 'tahfidz',
+      featured: false,
+    },
+    {
+      tier: 'Keuangan & Syahriah',
+      metric: formatRupiah(totalPaid * multiplier),
+      unit: periodMode === 'tahunan' ? 'proyeksi masuk/thn' : 'pemasukan semester',
+      desc: 'Ringkasan tagihan syahriah, konfirmasi pembayaran, dan arus kas pesantren.',
+      features: [`${data.invoices.filter(i => i.status === 'Lunas').length} tagihan telah lunas`, `${data.invoices.filter(i => i.status !== 'Lunas').length} tagihan perlu tindak lanjut`, `Pengeluaran ${formatRupiah(totalExpense * multiplier)}`],
+      cta: 'Kelola Keuangan',
+      target: 'keuangan',
+      featured: true,
+    },
+    {
+      tier: 'Asrama & Perizinan',
+      metric: `${data.dormitories.length} / ${data.rooms.length}`,
+      unit: 'gedung / kamar aktif',
+      desc: 'Kontrol kapasitas asrama putra-putri, izin keluar santri, dan kedisiplinan.',
+      features: [`${activeStudents} santri berstatus aktif`, `${onLeave} santri sedang izin`, `${newStudents} santri baru terdaftar`],
+      cta: 'Pantau Asrama & Izin',
+      target: 'perizinan',
+      featured: false,
+    }
+  ];
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl lg:text-2xl font-bold text-slate-900">Dashboard {currentUser.label}</h1>
-          <p className="text-xs text-slate-500 mt-0.5">{data.settings.institutionName} • TA {data.settings.activeYear} Semester {data.settings.activeSemester}</p>
+    <div className="space-y-8">
+      {/* Crafto Midnight Navy Hero Banner */}
+      <div className="crafto-hero-bg rounded-2xl p-6 lg:p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-[0_20px_48px_rgba(20,25,70,0.16)]">
+        <div className="space-y-2 max-w-2xl">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-[#ffea23]">
+            Dashboard {currentUser.label}
+          </span>
+          <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight leading-tight">
+            Operasional {data.settings.institutionName}{' '}
+            <span className="crafto-underline">terkendali</span>
+          </h1>
+          <p className="text-xs sm:text-sm text-[#c8d0ec]">
+            Ringkasan waktu nyata TA {data.settings.activeYear} • Semester {data.settings.activeSemester}. Pilih aksi cepat atau tinjau paket ringkasan di bawah.
+          </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" size="sm" onClick={() => setActiveMenu('laporan')}><BarChart3 className="w-4 h-4" /> Lihat Laporan</Button>
-          <Button variant="primary" size="sm" onClick={() => setActiveMenu(currentUser.id === 'bendahara' ? 'keuangan' : currentUser.id === 'tahfidz' ? 'tahfidz' : 'master')}>
-            <Plus className="w-4 h-4" /> Akses Modul Utama
+        <div className="flex flex-wrap gap-2.5 shrink-0">
+          <Button variant="secondary" size="md" onClick={() => setActiveMenu('laporan')} className="!bg-white/10 !text-white !border-white/20 hover:!bg-white/20">
+            <BarChart3 className="w-4 h-4" /> Lihat Laporan
+          </Button>
+          <Button variant="yellow" size="md" onClick={() => setActiveMenu(currentUser.id === 'bendahara' ? 'keuangan' : currentUser.id === 'tahfidz' ? 'tahfidz' : 'master')}>
+            Akses Modul Utama <ArrowRight className="w-4 h-4" />
           </Button>
         </div>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Total Santri" value={data.students.length} subtitle={`${activeStudents} Aktif • ${newStudents} Baru`} icon={Users} color="emerald" />
+        <StatCard title="Total Santri" value={data.students.length} subtitle={`${activeStudents} Aktif • ${newStudents} Baru`} icon={Users} color="indigo" />
         <StatCard title="Ustadz & Ustadzah" value={data.teachers.length} subtitle={`${data.employees.length} Tendik`} icon={GraduationCap} color="sky" />
         <StatCard title="Presensi Hari Ini" value={`${presentRate}%`} subtitle={`${presentCount} hadir dari ${data.attendances.length} log`} icon={CalendarCheck} color="indigo" />
         <StatCard title="Capaian Tahfidz" value={`${avgJuz} Juz`} subtitle={`${data.tahfidzRecords.length} setoran tercatat`} icon={BookMarked} color="amber" />
         <StatCard title="Kelas & Rombel" value={data.classes.length} subtitle={`${data.units.length} Unit Pendidikan`} icon={School} color="sky" />
-        <StatCard title="Asrama & Kamar" value={`${data.dormitories.length} / ${data.rooms.length}`} subtitle="Putra & Putri" icon={Building2} color="emerald" />
+        <StatCard title="Asrama & Kamar" value={`${data.dormitories.length} / ${data.rooms.length}`} subtitle="Putra & Putri" icon={Building2} color="indigo" />
         <StatCard title="Pemasukan Bulan Ini" value={formatRupiah(totalPaid)} subtitle="Mode simulasi" icon={Wallet} color="amber" />
         <StatCard title="Santri Sedang Izin" value={onLeave} subtitle="Di luar pesantren" icon={DoorOpen} color="rose" />
       </div>
 
+      {/* Crafto Hosting Pricing-Style Ringkasan Section with Pill Toggle */}
+      <section className="pt-2">
+        <div className="text-center max-w-xl mx-auto mb-7">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#3b4cca]">Ringkasan Terpadu</p>
+          <h2 className="text-2xl lg:text-3xl font-extrabold text-[#141946] tracking-tight mt-1">Pilar utama pesantren</h2>
+          <div className="inline-flex items-center p-1.5 mt-4 rounded-full bg-white border border-[#e4e8f4] shadow-sm">
+            <button
+              type="button"
+              onClick={() => setPeriodMode('semester')}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${periodMode === 'semester' ? 'bg-[#141946] text-white' : 'text-[#646b82] hover:text-[#141946]'}`}
+            >
+              Semester Berjalan
+            </button>
+            <button
+              type="button"
+              onClick={() => setPeriodMode('tahunan')}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${periodMode === 'tahunan' ? 'bg-[#141946] text-white' : 'text-[#646b82] hover:text-[#141946]'}`}
+            >
+              <span>Tahunan</span>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${periodMode === 'tahunan' ? 'bg-[#ffea23] text-[#141946]' : 'bg-[#eef0fb] text-[#3b4cca]'}`}>Proyeksi 2×</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-3 gap-6">
+          {overviewCards.map(card => (
+            <div
+              key={card.tier}
+              className={`rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 ${card.featured ? 'bg-[#141946] text-white border-2 border-[#3b4cca] shadow-[0_22px_48px_rgba(20,25,70,0.2)] relative' : 'bg-white text-[#141946] border border-[#e4e8f4] shadow-[0_12px_32px_rgba(20,25,70,0.05)]'}`}
+            >
+              {card.featured && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#ffea23] text-[#141946] text-[10px] font-extrabold uppercase tracking-wider">
+                  Fokus Utama
+                </span>
+              )}
+              <div>
+                <h3 className={`text-base font-extrabold ${card.featured ? 'text-white' : 'text-[#141946]'}`}>{card.tier}</h3>
+                <p className={`text-xs mt-1 ${card.featured ? 'text-[#c2c9e6]' : 'text-[#646b82]'}`}>{card.desc}</p>
+                <div className={`my-5 py-4 border-y ${card.featured ? 'border-white/10' : 'border-[#eef1fa]'}`}>
+                  <div className={`text-2xl font-extrabold tracking-tight ${card.featured ? 'text-[#ffea23]' : 'text-[#141946]'}`}>{card.metric}</div>
+                  <div className={`text-[11px] font-semibold uppercase tracking-wide mt-0.5 ${card.featured ? 'text-[#b5bee0]' : 'text-[#646b82]'}`}>{card.unit}</div>
+                </div>
+                <ul className="space-y-2.5 mb-6">
+                  {card.features.map((feat, i) => (
+                    <li key={i} className={`flex items-center gap-2 text-xs font-medium ${card.featured ? 'text-[#dce2f7]' : 'text-[#4b5370]'}`}>
+                      <CheckCircle2 className={`w-4 h-4 shrink-0 ${card.featured ? 'text-[#ffea23]' : 'text-[#3b4cca]'}`} />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Button variant={card.featured ? 'yellow' : 'primary'} className="w-full" onClick={() => setActiveMenu(card.target)}>
+                {card.cta} <ArrowRight className="w-4 h-4" />
+              </Button>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Charts */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <Card className="p-5">
-          <h3 className="text-sm font-semibold text-slate-900 mb-4">Pertumbuhan Jumlah Santri per Tahun</h3>
+        <Card className="p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-sm font-bold text-[#141946]">Pertumbuhan Jumlah Santri per Tahun</h3>
+            <Badge variant="indigo">2022–2026</Badge>
+          </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={growthData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="year" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e4e8f4" />
+                <XAxis dataKey="year" tick={{ fontSize: 12, fill: '#646b82' }} />
+                <YAxis tick={{ fontSize: 12, fill: '#646b82' }} />
                 <Tooltip />
-                <Area type="monotone" dataKey="santri" stroke="#059669" fill="#d1fae5" strokeWidth={2.5} name="Jumlah Santri" />
+                <Area type="monotone" dataKey="santri" stroke="#3b4cca" fill="#eef0fb" strokeWidth={2.5} name="Jumlah Santri" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
-        <Card className="p-5">
-          <h3 className="text-sm font-semibold text-slate-900 mb-4">Arus Kas Pesantren (Simulasi)</h3>
+        <Card className="p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-sm font-bold text-[#141946]">Arus Kas Pesantren (Simulasi)</h3>
+            <Badge variant="amber">Rupiah</Badge>
+          </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={financeChart}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="bulan" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 11 }} tickFormatter={v => `${(v / 1000000).toFixed(0)}jt`} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e4e8f4" />
+                <XAxis dataKey="bulan" tick={{ fontSize: 12, fill: '#646b82' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#646b82' }} tickFormatter={v => `${(v / 1000000).toFixed(0)}jt`} />
                 <Tooltip formatter={(v) => formatRupiah(v)} />
                 <Legend />
-                <Bar dataKey="masuk" fill="#059669" radius={[6, 6, 0, 0]} name="Pemasukan" />
-                <Bar dataKey="keluar" fill="#d97706" radius={[6, 6, 0, 0]} name="Pengeluaran" />
+                <Bar dataKey="masuk" fill="#141946" radius={[6, 6, 0, 0]} name="Pemasukan" />
+                <Bar dataKey="keluar" fill="#eab308" radius={[6, 6, 0, 0]} name="Pengeluaran" />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Card>
       </div>
 
-      {/* Bottom Grid */}
+      {/* Bottom Grid: Academic Chart + Announcements + Activity Log */}
       <div className="grid lg:grid-cols-3 gap-6">
         <Card className="p-5">
-          <h3 className="text-sm font-semibold text-slate-900 mb-3">Rata-Rata Akademik per Kelas</h3>
+          <h3 className="text-sm font-bold text-[#141946] mb-3">Rata-Rata Akademik per Kelas</h3>
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={academicChart} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} />
-                <YAxis type="category" dataKey="name" width={95} tick={{ fontSize: 11 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e4e8f4" />
+                <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11, fill: '#646b82' }} />
+                <YAxis type="category" dataKey="name" width={95} tick={{ fontSize: 11, fill: '#4b5370' }} />
                 <Tooltip />
-                <Bar dataKey="rata" fill="#047857" radius={[0, 6, 6, 0]} name="Rata-rata Nilai" />
+                <Bar dataKey="rata" fill="#3b4cca" radius={[0, 6, 6, 0]} name="Rata-rata Nilai" />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
         <Card className="p-5">
-          <h3 className="text-sm font-semibold text-slate-900 mb-3">Pengumuman Terbaru</h3>
+          <h3 className="text-sm font-bold text-[#141946] mb-3">Pengumuman Terbaru</h3>
           <div className="space-y-2.5">
             {data.announcements.map(a => (
-              <div key={a.id} className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div key={a.id} className="p-3 rounded-xl bg-[#f7f9fe] border border-[#e8ecf7]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-slate-800 line-clamp-1">{a.title}</span>
-                  <Badge variant="emerald">{a.category}</Badge>
+                  <span className="text-xs font-bold text-[#141946] line-clamp-1">{a.title}</span>
+                  <Badge variant="indigo">{a.category}</Badge>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{a.content}</p>
+                <p className="text-[11px] text-[#646b82] mt-1 line-clamp-2">{a.content}</p>
               </div>
             ))}
           </div>
         </Card>
 
         <Card className="p-5">
-          <h3 className="text-sm font-semibold text-slate-900 mb-3">Aktivitas Terbaru Pengguna</h3>
+          <h3 className="text-sm font-bold text-[#141946] mb-3">Aktivitas Terbaru Pengguna</h3>
           <div className="space-y-2.5 max-h-60 overflow-y-auto">
             {data.activityLogs.slice(0, 6).map(log => (
-              <div key={log.id} className="flex items-start gap-2.5 text-xs pb-2.5 border-b border-slate-100 last:border-0">
-                <div className="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
+              <div key={log.id} className="flex items-start gap-2.5 text-xs pb-2.5 border-b border-[#eef1fa] last:border-0">
+                <div className="w-2 h-2 rounded-full bg-[#3b4cca] mt-1.5 shrink-0" />
                 <div>
-                  <p className="text-slate-800"><strong className="font-semibold">{log.user}</strong> — {log.action}</p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">{log.time} • {log.role}</p>
+                  <p className="text-[#141946]"><strong className="font-bold">{log.user}</strong> — {log.action}</p>
+                  <p className="text-[10px] text-[#8c93aa] mt-0.5">{log.time} • {log.role}</p>
                 </div>
               </div>
             ))}
           </div>
         </Card>
+      </div>
+
+      {/* Crafto Hosting Pricing FAQ Accordion */}
+      <Card className="p-6 lg:p-7">
+        <div className="grid lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-4 space-y-2">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#3b4cca]">Panduan Cepat</p>
+            <h3 className="text-xl font-extrabold text-[#141946] tracking-tight">Pertanyaan umum pengelolaan SIAPP</h3>
+            <p className="text-xs text-[#646b82] leading-relaxed">Informasi ringkas mengenai penyimpanan lokal, pengujian multi-role, dan alur keuangan.</p>
+          </div>
+          <div className="lg:col-span-8 divide-y divide-[#e4e8f4]">
+            {faqItems.map((item, idx) => (
+              <div key={item.q} className="py-3.5 first:pt-0 last:pb-0">
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
+                  className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
+                >
+                  <span className="text-sm font-bold text-[#141946]">{item.q}</span>
+                  <ChevronDown className={`w-4 h-4 text-[#3b4cca] shrink-0 transition-transform ${openFaq === idx ? 'rotate-180' : ''}`} />
+                </button>
+                {openFaq === idx && (
+                  <p className="text-xs text-[#646b82] leading-relaxed mt-2 pr-6">{item.a}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </Card>
+
+      {/* Crafto Bottom Support Ribbon */}
+      <div className="bg-white rounded-2xl border border-[#e4e8f4] shadow-[0_12px_32px_rgba(20,25,70,0.05)] px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="text-sm text-[#141946] font-medium text-center sm:text-left">
+          Butuh meninjau skema relasi database?{' '}
+          <button type="button" onClick={() => setActiveMenu('erd')} className="text-[#3b4cca] font-bold underline underline-offset-2 cursor-pointer">
+            Buka Arsitektur &amp; ERD
+          </button>
+        </div>
+        <Button variant="yellow" size="sm" onClick={() => setActiveMenu('pengaturan')}>
+          Pengaturan Sistem <ArrowRight className="w-3.5 h-3.5" />
+        </Button>
       </div>
     </div>
   );
@@ -1326,7 +1681,7 @@ function MasterDataView({ data, setData, showToast, addLog, setConfirmModal, ope
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Master Data Terintegrasi</h1>
+          <h1 className="text-xl font-bold text-[#141946]">Master Data Terintegrasi</h1>
           <p className="text-xs text-slate-500">17 Sub-modul data induk Pondok Pesantren Al-Hikmah</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -1344,7 +1699,7 @@ function MasterDataView({ data, setData, showToast, addLog, setConfirmModal, ope
           <button
             key={t.id}
             onClick={() => { setTab(t.id); setPage(1); setSearch(''); }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${tab === t.id ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-emerald-50'}`}
+            className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${tab === t.id ? 'bg-[#141946] text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-[#f4f6ff]'}`}
           >
             {t.label}
           </button>
@@ -1358,11 +1713,11 @@ function MasterDataView({ data, setData, showToast, addLog, setConfirmModal, ope
             <input
               value={search} onChange={e => { setSearch(e.target.value); setPage(1); }}
               placeholder={`Cari ${MASTER_TABS.find(t => t.id === tab)?.label}...`}
-              className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+              className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#3b4cca]/30"
             />
           </div>
           <div className="flex items-center gap-2 text-xs text-slate-500">
-            <button onClick={() => setSortAsc(s => !s)} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <button onClick={() => setSortAsc(s => !s)} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-[#f5f7fc] cursor-pointer">
               <ArrowUpDown className="w-3.5 h-3.5" /> Urutkan {sortAsc ? 'A-Z' : 'Z-A'}
             </button>
             <span>Total: <strong>{currentList.length}</strong> data</span>
@@ -1371,7 +1726,7 @@ function MasterDataView({ data, setData, showToast, addLog, setConfirmModal, ope
 
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+            <thead className="bg-[#f5f7fc] text-slate-600 text-xs uppercase border-b border-slate-200">
               {tab === 'students' || tab === 'alumni' ? (
                 <tr>
                   <th className="px-4 py-3">NIS</th>
@@ -1395,12 +1750,12 @@ function MasterDataView({ data, setData, showToast, addLog, setConfirmModal, ope
             </thead>
             <tbody className="divide-y divide-slate-100">
               {paged.map(item => (
-                <tr key={item.id} className="hover:bg-emerald-50/40">
+                <tr key={item.id} className="hover:bg-[#f4f6ff]/40">
                   {(tab === 'students' || tab === 'alumni') ? (
                     <>
                       <td className="px-4 py-3 font-mono text-xs text-slate-600">{item.nis}</td>
                       <td className="px-4 py-3">
-                        <button onClick={() => openStudentProfile(item.id)} className="font-semibold text-emerald-700 hover:underline text-left cursor-pointer">
+                        <button onClick={() => openStudentProfile(item.id)} className="font-semibold text-[#3b4cca] hover:underline text-left cursor-pointer">
                           {item.name}
                         </button>
                       </td>
@@ -1425,7 +1780,7 @@ function MasterDataView({ data, setData, showToast, addLog, setConfirmModal, ope
                   <td className="px-4 py-3 text-right no-print">
                     <div className="inline-flex items-center gap-1">
                       {(tab === 'students' || tab === 'alumni') && (
-                        <button onClick={() => openStudentProfile(item.id)} title="Profil 16 Tab" className="p-1.5 rounded-lg hover:bg-emerald-100 text-emerald-700 cursor-pointer"><Eye className="w-4 h-4" /></button>
+                        <button onClick={() => openStudentProfile(item.id)} title="Profil 16 Tab" className="p-1.5 rounded-lg hover:bg-[#eef0fb] text-[#3b4cca] cursor-pointer"><Eye className="w-4 h-4" /></button>
                       )}
                       <button onClick={() => openEdit(item)} title="Edit" className="p-1.5 rounded-lg hover:bg-sky-100 text-sky-700 cursor-pointer"><Edit3 className="w-4 h-4" /></button>
                       <button onClick={() => handleDelete(item)} title="Hapus" className="p-1.5 rounded-lg hover:bg-rose-100 text-rose-700 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
@@ -1542,12 +1897,12 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
                 <Badge variant="amber">{student.status}</Badge>
               </div>
               <h2 className="text-xl font-bold mt-1">{student.name}</h2>
-              <p className="text-xs text-emerald-100">{unit?.name} • {cls?.name} • {room?.name} ({dorm?.name})</p>
+              <p className="text-xs text-[#dce2f7]">{unit?.name} • {cls?.name} • {room?.name} ({dorm?.name})</p>
             </div>
           </div>
           <div className="text-right hidden sm:block">
-            <div className="text-xs text-emerald-200">Capaian Tahfidz</div>
-            <div className="text-2xl font-bold text-amber-300">{student.achievedJuz} / {student.targetJuz} Juz</div>
+            <div className="text-xs text-[#c2c9e6]">Capaian Tahfidz</div>
+            <div className="text-2xl font-bold text-[#ffea23]">{student.achievedJuz} / {student.targetJuz} Juz</div>
           </div>
         </div>
       </Card>
@@ -1558,7 +1913,7 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
           <button
             key={t}
             onClick={() => setActiveTab(t)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer ${activeTab === t ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-emerald-50'}`}
+            className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer ${activeTab === t ? 'bg-[#141946] text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-[#f4f6ff]'}`}
           >
             {i + 1}. {t}
           </button>
@@ -1567,7 +1922,7 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
 
       {/* Tab Content */}
       <Card className="p-6">
-        <h3 className="text-base font-semibold text-slate-900 mb-4 pb-2 border-b border-slate-100">{activeTab}</h3>
+        <h3 className="text-base font-semibold text-[#141946] mb-4 pb-2 border-b border-slate-100">{activeTab}</h3>
         {activeTab === 'Biodata' && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
             <div><span className="text-xs text-slate-500">NIS</span><p className="font-semibold">{student.nis}</p></div>
@@ -1590,9 +1945,9 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
         )}
         {activeTab === 'Riwayat Pendidikan' && (
           <div className="text-sm space-y-2">
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-100"><strong>Asal Sekolah:</strong> {student.prevSchool}</div>
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-100"><strong>Tahun Masuk Pesantren:</strong> {student.entryYear}</div>
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-100"><strong>Unit Saat Ini:</strong> {unit?.name}</div>
+            <div className="p-3 bg-[#f5f7fc] rounded-xl border border-slate-100"><strong>Asal Sekolah:</strong> {student.prevSchool}</div>
+            <div className="p-3 bg-[#f5f7fc] rounded-xl border border-slate-100"><strong>Tahun Masuk Pesantren:</strong> {student.entryYear}</div>
+            <div className="p-3 bg-[#f5f7fc] rounded-xl border border-slate-100"><strong>Unit Saat Ini:</strong> {unit?.name}</div>
           </div>
         )}
         {activeTab === 'Akademik' && (
@@ -1605,7 +1960,7 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
         {activeTab === 'Presensi' && (
           <div className="space-y-2 text-xs">
             {sAtt.length ? sAtt.map(a => (
-              <div key={a.id} className="p-3 rounded-xl bg-slate-50 flex justify-between">
+              <div key={a.id} className="p-3 rounded-xl bg-[#f5f7fc] flex justify-between">
                 <span>{a.date} • {a.category}</span>
                 <Badge variant={a.status === 'Hadir' ? 'emerald' : 'amber'}>{a.status}</Badge>
               </div>
@@ -1615,10 +1970,10 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
         {(activeTab === 'Nilai' || activeTab === 'Rapor') && (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs"><tr><th className="p-2 text-left">Mata Pelajaran</th><th className="p-2">Harian</th><th className="p-2">Tugas</th><th className="p-2">UTS</th><th className="p-2">UAS</th><th className="p-2">Nilai Akhir</th></tr></thead>
+              <thead className="bg-[#f5f7fc] text-xs"><tr><th className="p-2 text-left">Mata Pelajaran</th><th className="p-2">Harian</th><th className="p-2">Tugas</th><th className="p-2">UTS</th><th className="p-2">UAS</th><th className="p-2">Nilai Akhir</th></tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {sGrades.length ? sGrades.map(g => (
-                  <tr key={g.id}><td className="p-2 font-medium">{data.subjects.find(s => s.id === g.subjectId)?.name}</td><td className="p-2 text-center">{g.harian}</td><td className="p-2 text-center">{g.tugas}</td><td className="p-2 text-center">{g.uts}</td><td className="p-2 text-center">{g.uas}</td><td className="p-2 text-center font-bold text-emerald-700">{g.finalScore}</td></tr>
+                  <tr key={g.id}><td className="p-2 font-medium">{data.subjects.find(s => s.id === g.subjectId)?.name}</td><td className="p-2 text-center">{g.harian}</td><td className="p-2 text-center">{g.tugas}</td><td className="p-2 text-center">{g.uts}</td><td className="p-2 text-center">{g.uas}</td><td className="p-2 text-center font-bold text-[#3b4cca]">{g.finalScore}</td></tr>
                 )) : <tr><td colSpan={6} className="p-4 text-center text-slate-400">Belum ada data nilai.</td></tr>}
               </tbody>
             </table>
@@ -1626,12 +1981,12 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
         )}
         {activeTab === 'Tahfidz' && (
           <div className="space-y-3">
-            <div className="p-4 bg-emerald-50 rounded-xl flex justify-between items-center">
-              <span className="text-sm font-medium text-emerald-900">Progres Hafalan: {student.achievedJuz} / {student.targetJuz} Juz</span>
-              <span className="font-bold text-emerald-700">{Math.round((student.achievedJuz / student.targetJuz) * 100)}%</span>
+            <div className="p-4 bg-[#f4f6ff] rounded-xl flex justify-between items-center">
+              <span className="text-sm font-medium text-[#141946]">Progres Hafalan: {student.achievedJuz} / {student.targetJuz} Juz</span>
+              <span className="font-bold text-[#3b4cca]">{Math.round((student.achievedJuz / student.targetJuz) * 100)}%</span>
             </div>
             {sTahfidz.map(t => (
-              <div key={t.id} className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between text-xs">
+              <div key={t.id} className="p-3 bg-[#f5f7fc] rounded-xl border border-slate-100 flex justify-between text-xs">
                 <div><strong>{t.surah} ({t.ayahStart}-{t.ayahEnd})</strong> — {t.type} ({t.date})</div>
                 <Badge variant={t.status === 'Diterima' ? 'emerald' : 'amber'}>{t.status}</Badge>
               </div>
@@ -1641,7 +1996,7 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
         {activeTab === 'Diniyah' && (
           <div className="space-y-2 text-xs">
             {sBooks.length ? sBooks.map(b => (
-              <div key={b.id} className="p-3 bg-slate-50 rounded-xl flex justify-between">
+              <div key={b.id} className="p-3 bg-[#f5f7fc] rounded-xl flex justify-between">
                 <span><strong>{data.books.find(x => x.id === b.bookId)?.title}</strong> — Bab {b.progressChapters}</span>
                 <Badge variant="emerald">Nilai: {b.understandingScore}</Badge>
               </div>
@@ -1658,7 +2013,7 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
         {activeTab === 'Perizinan' && (
           <div className="space-y-2 text-xs">
             {sLeaves.length ? sLeaves.map(l => (
-              <div key={l.id} className="p-3 bg-slate-50 rounded-xl flex justify-between">
+              <div key={l.id} className="p-3 bg-[#f5f7fc] rounded-xl flex justify-between">
                 <span><strong>{l.type}:</strong> {l.reason} ({l.outDate} s/d {l.returnDate})</span>
                 <Badge variant="amber">{l.status}</Badge>
               </div>
@@ -1668,7 +2023,7 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
         {activeTab === 'Kedisiplinan' && (
           <div className="space-y-2 text-xs">
             {sViolations.length ? sViolations.map(v => (
-              <div key={v.id} className="p-3 bg-slate-50 rounded-xl flex justify-between">
+              <div key={v.id} className="p-3 bg-[#f5f7fc] rounded-xl flex justify-between">
                 <span><strong>{v.category}:</strong> {v.description}</span>
                 <Badge variant={v.isAchievement ? 'emerald' : 'rose'}>{v.points} poin</Badge>
               </div>
@@ -1678,7 +2033,7 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
         {activeTab === 'Kesehatan' && (
           <div className="space-y-2 text-xs">
             {sHealth.length ? sHealth.map(h => (
-              <div key={h.id} className="p-3 bg-slate-50 rounded-xl flex justify-between">
+              <div key={h.id} className="p-3 bg-[#f5f7fc] rounded-xl flex justify-between">
                 <span><strong>{h.date}:</strong> {h.complaint} — {h.treatment}</span>
                 <Badge variant={h.status === 'Sembuh' ? 'emerald' : 'amber'}>{h.status}</Badge>
               </div>
@@ -1688,7 +2043,7 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
         {activeTab === 'Keuangan' && (
           <div className="space-y-2 text-xs">
             {sInvoices.length ? sInvoices.map(i => (
-              <div key={i.id} className="p-3 bg-slate-50 rounded-xl flex justify-between">
+              <div key={i.id} className="p-3 bg-[#f5f7fc] rounded-xl flex justify-between">
                 <span><strong>{i.invoiceNo}:</strong> {i.title} ({formatRupiah(i.amount)})</span>
                 <Badge variant={i.status === 'Lunas' ? 'emerald' : i.status === 'Sebagian' ? 'amber' : 'rose'}>{i.status}</Badge>
               </div>
@@ -1699,7 +2054,7 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
           <div className="grid sm:grid-cols-2 gap-3 text-xs">
             {['Akta Kelahiran.pdf', 'Kartu Keluarga.pdf', 'Ijazah Terakhir.pdf', 'Pas Foto Resmi.jpg'].map(doc => (
               <div key={doc} className="p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-                <span className="flex items-center gap-2"><FileText className="w-4 h-4 text-emerald-600" /> {doc}</span>
+                <span className="flex items-center gap-2"><FileText className="w-4 h-4 text-[#3b4cca]" /> {doc}</span>
                 <Badge variant="emerald">Terverifikasi</Badge>
               </div>
             ))}
@@ -1708,7 +2063,7 @@ function StudentProfileView({ studentId, data, onBack, showToast }) {
         {activeTab === 'Riwayat Aktivitas' && (
           <div className="space-y-2 text-xs">
             {data.activityLogs.slice(0, 6).map(a => (
-              <div key={a.id} className="p-2.5 bg-slate-50 rounded-lg">{a.time} — <strong>{a.user}</strong>: {a.action}</div>
+              <div key={a.id} className="p-2.5 bg-[#f5f7fc] rounded-lg">{a.time} — <strong>{a.user}</strong>: {a.action}</div>
             ))}
           </div>
         )}
@@ -1766,7 +2121,7 @@ function PSBView({ data, setData, showToast, addLog, pushNotif }) {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Penerimaan Santri Baru (PSB)</h1>
+          <h1 className="text-xl font-bold text-[#141946]">Penerimaan Santri Baru (PSB)</h1>
           <p className="text-xs text-slate-500">Alur pendaftaran, verifikasi, seleksi hingga konversi otomatis menjadi Santri Aktif</p>
         </div>
         <Button size="sm" onClick={() => setModalOpen(true)}><Plus className="w-4 h-4" /> Formulir Pendaftaran Baru</Button>
@@ -1774,7 +2129,7 @@ function PSBView({ data, setData, showToast, addLog, pushNotif }) {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-600 border-b border-slate-200">
+            <thead className="bg-[#f5f7fc] text-xs uppercase text-slate-600 border-b border-slate-200">
               <tr>
                 <th className="px-4 py-3">No. Daftar</th>
                 <th className="px-4 py-3">Nama Calon Santri</th>
@@ -1786,7 +2141,7 @@ function PSBView({ data, setData, showToast, addLog, pushNotif }) {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {data.admissions.map(a => (
-                <tr key={a.id} className="hover:bg-slate-50">
+                <tr key={a.id} className="hover:bg-[#f5f7fc]">
                   <td className="px-4 py-3 font-mono text-xs">{a.regNo}</td>
                   <td className="px-4 py-3 font-semibold">{a.name} <span className="text-xs font-normal text-slate-500">({a.gender})</span></td>
                   <td className="px-4 py-3 text-xs">{a.guardianName}<div className="text-slate-500">{a.phone}</div></td>
@@ -1849,12 +2204,12 @@ function AkademikView({ data, setData, showToast, addLog }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h1 className="text-xl font-bold text-slate-900">Akademik, Kurikulum & Jadwal</h1><p className="text-xs text-slate-500">Dilengkapi deteksi bentrok jadwal guru & ruangan otomatis</p></div>
+        <div><h1 className="text-xl font-bold text-[#141946]">Akademik, Kurikulum & Jadwal</h1><p className="text-xs text-slate-500">Dilengkapi deteksi bentrok jadwal guru & ruangan otomatis</p></div>
         {subTab === 'jadwal' && <Button size="sm" onClick={() => setModalOpen(true)}><Plus className="w-4 h-4" /> Tambah Jadwal</Button>}
       </div>
       <div className="flex gap-2">
         {['jadwal', 'kurikulum', 'rencana'].map(t => (
-          <button key={t} onClick={() => setSubTab(t)} className={`px-3.5 py-1.5 rounded-xl text-xs font-medium capitalize cursor-pointer ${subTab === t ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}`}>
+          <button key={t} onClick={() => setSubTab(t)} className={`px-3.5 py-1.5 rounded-xl text-xs font-medium capitalize cursor-pointer ${subTab === t ? 'bg-[#141946] text-white' : 'bg-white border border-slate-200 text-slate-600'}`}>
             {t === 'jadwal' ? 'Jadwal Pelajaran' : t === 'kurikulum' ? 'Kurikulum' : 'Rencana Pembelajaran'}
           </button>
         ))}
@@ -1863,10 +2218,10 @@ function AkademikView({ data, setData, showToast, addLog }) {
         {subTab === 'jadwal' && (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-600 border-b border-slate-200"><tr><th className="p-3">Hari & Jam</th><th className="p-3">Kelas</th><th className="p-3">Mata Pelajaran</th><th className="p-3">Guru Pengampu</th><th className="p-3">Ruangan</th></tr></thead>
+              <thead className="bg-[#f5f7fc] text-xs uppercase text-slate-600 border-b border-slate-200"><tr><th className="p-3">Hari & Jam</th><th className="p-3">Kelas</th><th className="p-3">Mata Pelajaran</th><th className="p-3">Guru Pengampu</th><th className="p-3">Ruangan</th></tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {data.schedules.map(s => (
-                  <tr key={s.id} className="hover:bg-slate-50">
+                  <tr key={s.id} className="hover:bg-[#f5f7fc]">
                     <td className="p-3"><strong>{s.day}</strong><div className="text-xs text-slate-500">{s.time}</div></td>
                     <td className="p-3"><Badge variant="emerald">{data.classes.find(c => c.id === s.classId)?.name}</Badge></td>
                     <td className="p-3 font-medium">{data.subjects.find(x => x.id === s.subjectId)?.name}</td>
@@ -1881,7 +2236,7 @@ function AkademikView({ data, setData, showToast, addLog }) {
         {subTab === 'kurikulum' && (
           <div className="p-4 grid sm:grid-cols-3 gap-4">
             {data.curricula.map(c => (
-              <div key={c.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+              <div key={c.id} className="p-4 rounded-xl border border-slate-200 bg-[#f5f7fc]/70">
                 <Badge variant="emerald">{c.status}</Badge>
                 <h4 className="font-semibold text-sm mt-2">{c.name}</h4>
                 <p className="text-xs text-slate-500 mt-1">Tahun: {c.year} • Total: {c.totalHours} Jam/Minggu</p>
@@ -1931,7 +2286,7 @@ function KRSView({ data, showToast, addLog }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h1 className="text-xl font-bold text-slate-900">Program Belajar Santri (Adaptasi KRS)</h1><p className="text-xs text-slate-500">Model kelas otomatis sesuai kurikulum pesantren & persetujuan wali kelas</p></div>
+        <div><h1 className="text-xl font-bold text-[#141946]">Program Belajar Santri (Adaptasi KRS)</h1><p className="text-xs text-slate-500">Model kelas otomatis sesuai kurikulum pesantren & persetujuan wali kelas</p></div>
         <div className="flex gap-2">
           <select value={selectedClass} onChange={e => setSelectedClass(e.target.value)} className="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white">
             {data.classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -1948,7 +2303,7 @@ function KRSView({ data, showToast, addLog }) {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-600"><tr><th className="p-3">NIS</th><th className="p-3">Nama Santri</th><th className="p-3">Jumlah Mapel</th><th className="p-3">Status KRS</th></tr></thead>
+            <thead className="bg-[#f5f7fc] text-xs uppercase text-slate-600"><tr><th className="p-3">NIS</th><th className="p-3">Nama Santri</th><th className="p-3">Jumlah Mapel</th><th className="p-3">Status KRS</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
               {classStudents.map(s => (
                 <tr key={s.id}><td className="p-3 font-mono text-xs">{s.nis}</td><td className="p-3 font-semibold">{s.name}</td><td className="p-3">6 Mapel + 2 Kitab</td><td className="p-3"><Badge variant="emerald">Disetujui Wali Kelas</Badge></td></tr>
@@ -1983,12 +2338,12 @@ function PresensiView({ data, setData, showToast, addLog, pushNotif }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h1 className="text-xl font-bold text-slate-900">Presensi & Kehadiran Santri</h1><p className="text-xs text-slate-500">6 Kategori: Formal, Diniyah, Tahfidz, Shalat Berjamaah, Asrama & Kegiatan</p></div>
+        <div><h1 className="text-xl font-bold text-[#141946]">Presensi & Kehadiran Santri</h1><p className="text-xs text-slate-500">6 Kategori: Formal, Diniyah, Tahfidz, Shalat Berjamaah, Asrama & Kegiatan</p></div>
         <Button variant="amber" size="sm" onClick={() => setQrOpen(true)}><QrCode className="w-4 h-4" /> Simulasi Scan QR / RFID</Button>
       </div>
       <div className="flex flex-wrap gap-2">
         {['Formal', 'Diniyah', 'Tahfidz', 'Shalat Berjamaah', 'Asrama', 'Kegiatan Pesantren'].map(c => (
-          <button key={c} onClick={() => setCat(c)} className={`px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer ${cat === c ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}`}>{c}</button>
+          <button key={c} onClick={() => setCat(c)} className={`px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer ${cat === c ? 'bg-[#141946] text-white' : 'bg-white border border-slate-200 text-slate-600'}`}>{c}</button>
         ))}
         <select value={clsId} onChange={e => setClsId(e.target.value)} className="px-3 py-1.5 text-xs border border-slate-200 rounded-xl bg-white ml-auto">
           {data.classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -1997,7 +2352,7 @@ function PresensiView({ data, setData, showToast, addLog, pushNotif }) {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-600"><tr><th className="p-3">NIS</th><th className="p-3">Nama Santri</th><th className="p-3">Input Status Cepat ({cat})</th></tr></thead>
+            <thead className="bg-[#f5f7fc] text-xs uppercase text-slate-600"><tr><th className="p-3">NIS</th><th className="p-3">Nama Santri</th><th className="p-3">Input Status Cepat ({cat})</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
               {classStudents.map(s => (
                 <tr key={s.id}>
@@ -2006,7 +2361,7 @@ function PresensiView({ data, setData, showToast, addLog, pushNotif }) {
                   <td className="p-3">
                     <div className="flex flex-wrap gap-1.5">
                       {['Hadir','Sakit','Izin','Alpa','Terlambat'].map(st => (
-                        <button key={st} onClick={() => recordAttendance(s, st)} className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors cursor-pointer">{st}</button>
+                        <button key={st} onClick={() => recordAttendance(s, st)} className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 hover:bg-[#141946] hover:text-white hover:border-[#3b4cca] transition-colors cursor-pointer">{st}</button>
                       ))}
                     </div>
                   </td>
@@ -2018,7 +2373,7 @@ function PresensiView({ data, setData, showToast, addLog, pushNotif }) {
       </Card>
       <Modal open={qrOpen} title="Simulasi Mode Scan QR Code / RFID (Integrasi Mendatang)" onClose={() => setQrOpen(false)} maxWidth="max-w-md">
         <div className="text-center space-y-4 py-4">
-          <div className="w-36 h-36 mx-auto rounded-2xl border-2 border-dashed border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center text-emerald-700">
+          <div className="w-36 h-36 mx-auto rounded-2xl border-2 border-dashed border-[#3b4cca] bg-[#f4f6ff] flex flex-col items-center justify-center text-[#3b4cca]">
             <QrCode className="w-16 h-16" />
             <span className="text-[11px] font-medium mt-2">Area Scanner</span>
           </div>
@@ -2043,7 +2398,7 @@ function NilaiRaporView({ data, setData, showToast, addLog }) {
   return (
     <div className="space-y-4">
       <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h1 className="text-xl font-bold text-slate-900">Penilaian & Cetak Rapor</h1><p className="text-xs text-slate-500">Perhitungan nilai berbobot otomatis & 2 template rapor resmi</p></div>
+        <div><h1 className="text-xl font-bold text-[#141946]">Penilaian & Cetak Rapor</h1><p className="text-xs text-slate-500">Perhitungan nilai berbobot otomatis & 2 template rapor resmi</p></div>
         <div className="flex flex-wrap gap-2">
           <select value={selectedStudentId} onChange={e => setSelectedStudentId(e.target.value)} className="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white">
             {data.students.slice(0, 20).map(s => <option key={s.id} value={s.id}>{s.nis} — {s.name}</option>)}
@@ -2056,7 +2411,7 @@ function NilaiRaporView({ data, setData, showToast, addLog }) {
 
       <Card className="p-6 lg:p-8 print-area max-w-4xl mx-auto">
         <div className="text-center border-b-2 border-emerald-700 pb-4 mb-6">
-          <h2 className="text-lg font-bold text-emerald-900 uppercase">{data.settings.institutionName}</h2>
+          <h2 className="text-lg font-bold text-[#141946] uppercase">{data.settings.institutionName}</h2>
           <p className="text-xs text-slate-600">{data.settings.address} • {data.settings.phone}</p>
           <h3 className="text-sm font-bold mt-3 text-slate-800 uppercase">
             {raporType === 'formal' ? 'LAPORAN HASIL BELAJAR (RAPOR PENDIDIKAN FORMAL)' : 'LAPORAN CAPAIAN KEPESANTRENAN (TAHFIDZ & DINIYAH)'}
@@ -2070,7 +2425,7 @@ function NilaiRaporView({ data, setData, showToast, addLog }) {
         </div>
         {raporType === 'formal' ? (
           <table className="w-full text-xs border border-slate-300">
-            <thead className="bg-emerald-50"><tr><th className="border border-slate-300 p-2 text-left">Mata Pelajaran</th><th className="border border-slate-300 p-2">Harian</th><th className="border border-slate-300 p-2">Tugas</th><th className="border border-slate-300 p-2">UTS</th><th className="border border-slate-300 p-2">UAS</th><th className="border border-slate-300 p-2">Akhir</th><th className="border border-slate-300 p-2">Sikap</th></tr></thead>
+            <thead className="bg-[#f4f6ff]"><tr><th className="border border-slate-300 p-2 text-left">Mata Pelajaran</th><th className="border border-slate-300 p-2">Harian</th><th className="border border-slate-300 p-2">Tugas</th><th className="border border-slate-300 p-2">UTS</th><th className="border border-slate-300 p-2">UAS</th><th className="border border-slate-300 p-2">Akhir</th><th className="border border-slate-300 p-2">Sikap</th></tr></thead>
             <tbody>
               {studentGrades.length ? studentGrades.map(g => (
                 <tr key={g.id}>
@@ -2087,11 +2442,11 @@ function NilaiRaporView({ data, setData, showToast, addLog }) {
           </table>
         ) : (
           <div className="space-y-4 text-xs">
-            <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl">
-              <div className="font-bold text-emerald-900 mb-1">A. Capaian Tahfidz Al-Qur'an</div>
+            <div className="p-4 bg-[#f4f6ff]/60 border border-[#d4daf6] rounded-xl">
+              <div className="font-bold text-[#141946] mb-1">A. Capaian Tahfidz Al-Qur'an</div>
               <p>Total Hafalan: <strong>{student?.achievedJuz} Juz</strong> dari target <strong>{student?.targetJuz} Juz</strong> ({Math.round((student?.achievedJuz / student?.targetJuz) * 100)}%)</p>
             </div>
-            <div className="p-4 bg-amber-50/60 border border-amber-200 rounded-xl">
+            <div className="p-4 bg-amber-50/60 border border-[#f2dc3c] rounded-xl">
               <div className="font-bold text-amber-900 mb-1">B. Akhlak & Kedisiplinan Asrama</div>
               <p>Poin Pelanggaran Aktif: <strong>{student?.points || 0} Poin</strong> • Predikat Kepribadian: <strong>{student?.points === 0 ? 'Mumtaz (Sangat Baik)' : 'Jayyid (Baik)'}</strong></p>
             </div>
@@ -2133,7 +2488,7 @@ function TahfidzView({ data, setData, showToast, addLog, pushNotif }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h1 className="text-xl font-bold text-slate-900">Tahfidz & Tahsin Al-Qur'an</h1><p className="text-xs text-slate-500">Setoran ziyadah, murajaah, tahsin & monitoring progres hafalan</p></div>
+        <div><h1 className="text-xl font-bold text-[#141946]">Tahfidz & Tahsin Al-Qur'an</h1><p className="text-xs text-slate-500">Setoran ziyadah, murajaah, tahsin & monitoring progres hafalan</p></div>
         <Button size="sm" onClick={() => setModalOpen(true)}><Plus className="w-4 h-4" /> Input Setoran Hafalan</Button>
       </div>
       <Card className="p-5">
@@ -2146,7 +2501,7 @@ function TahfidzView({ data, setData, showToast, addLog, pushNotif }) {
               <YAxis tick={{ fontSize: 12 }} />
               <Tooltip />
               <Legend />
-              <Bar dataKey="capai" fill="#059669" radius={[6, 6, 0, 0]} name="Tercapai (Juz)" />
+              <Bar dataKey="capai" fill="#3b4cca" radius={[6, 6, 0, 0]} name="Tercapai (Juz)" />
               <Bar dataKey="target" fill="#f59e0b" radius={[6, 6, 0, 0]} name="Target (Juz)" />
             </BarChart>
           </ResponsiveContainer>
@@ -2155,7 +2510,7 @@ function TahfidzView({ data, setData, showToast, addLog, pushNotif }) {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-600"><tr><th className="p-3">Tanggal</th><th className="p-3">Santri</th><th className="p-3">Surah & Ayat</th><th className="p-3">Jenis</th><th className="p-3">Skor (T/K/M)</th><th className="p-3">Status</th></tr></thead>
+            <thead className="bg-[#f5f7fc] text-xs uppercase text-slate-600"><tr><th className="p-3">Tanggal</th><th className="p-3">Santri</th><th className="p-3">Surah & Ayat</th><th className="p-3">Jenis</th><th className="p-3">Skor (T/K/M)</th><th className="p-3">Status</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
               {data.tahfidzRecords.map(t => (
                 <tr key={t.id}>
@@ -2199,18 +2554,18 @@ function TahfidzView({ data, setData, showToast, addLog, pushNotif }) {
 function DiniyahView({ data }) {
   return (
     <div className="space-y-4">
-      <div><h1 className="text-xl font-bold text-slate-900">Pendidikan Diniyah & Penguasaan Kitab</h1><p className="text-xs text-slate-500">Daftar 10 kitab kuning utama dan capaian pembelajaran santri</p></div>
+      <div><h1 className="text-xl font-bold text-[#141946]">Pendidikan Diniyah & Penguasaan Kitab</h1><p className="text-xs text-slate-500">Daftar 10 kitab kuning utama dan capaian pembelajaran santri</p></div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {data.books.map(b => (
-          <Card key={b.id} className="p-5 hover:border-emerald-300 transition-colors">
+          <Card key={b.id} className="p-5 hover:border-[#b9c4ef] transition-colors">
             <div className="flex items-center justify-between mb-2">
               <Badge variant="emerald">{b.category}</Badge>
               <Badge variant="amber">{b.level}</Badge>
             </div>
-            <h3 className="font-bold text-slate-900 text-sm">{b.title}</h3>
+            <h3 className="font-bold text-[#141946] text-sm">{b.title}</h3>
             <p className="text-xs text-slate-500 mt-1">Pengarang: {b.author}</p>
             <p className="text-xs text-slate-600 mt-2">Pengampu: {data.teachers.find(t => t.id === b.teacherId)?.name}</p>
-            <p className="text-xs text-emerald-700 font-medium mt-1">Target: {b.targetChapters} Bab</p>
+            <p className="text-xs text-[#3b4cca] font-medium mt-1">Target: {b.targetChapters} Bab</p>
           </Card>
         ))}
       </div>
@@ -2224,12 +2579,12 @@ function DiniyahView({ data }) {
 function AsramaView({ data }) {
   return (
     <div className="space-y-4">
-      <div><h1 className="text-xl font-bold text-slate-900">Keasramaan & Visualisasi Hunian Kamar</h1><p className="text-xs text-slate-500">Monitoring kapasitas kamar dihitung langsung dari penempatan santri</p></div>
+      <div><h1 className="text-xl font-bold text-[#141946]">Keasramaan & Visualisasi Hunian Kamar</h1><p className="text-xs text-slate-500">Monitoring kapasitas kamar dihitung langsung dari penempatan santri</p></div>
       <div className="space-y-6">
         {data.dormitories.map(d => (
           <Card key={d.id} className="p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-100">
-              <div><h3 className="font-bold text-slate-900">{d.name}</h3><p className="text-xs text-slate-500">{d.location} • Musyrif: {data.teachers.find(t => t.id === d.musyrifId)?.name}</p></div>
+              <div><h3 className="font-bold text-[#141946]">{d.name}</h3><p className="text-xs text-slate-500">{d.location} • Musyrif: {data.teachers.find(t => t.id === d.musyrifId)?.name}</p></div>
               <Badge variant={d.gender === 'L' ? 'sky' : 'amber'}>{d.gender === 'L' ? 'Putra' : 'Putri'}</Badge>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -2237,13 +2592,13 @@ function AsramaView({ data }) {
                 const count = data.students.filter(s => s.roomId === r.id).length;
                 const pct = Math.min(100, Math.round((count / r.capacity) * 100));
                 return (
-                  <div key={r.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                  <div key={r.id} className="p-4 rounded-xl border border-slate-200 bg-[#f5f7fc]/70">
                     <div className="flex justify-between items-center mb-1">
                       <span className="font-semibold text-sm">{r.name}</span>
-                      <span className="text-xs font-bold text-emerald-700">{count} / {r.capacity}</span>
+                      <span className="text-xs font-bold text-[#3b4cca]">{count} / {r.capacity}</span>
                     </div>
                     <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden my-2">
-                      <div className={`h-full rounded-full ${pct >= 90 ? 'bg-rose-500' : pct >= 60 ? 'bg-amber-500' : 'bg-emerald-600'}`} style={{ width: `${pct}%` }} />
+                      <div className={`h-full rounded-full ${pct >= 90 ? 'bg-rose-500' : pct >= 60 ? 'bg-amber-500' : 'bg-[#141946]'}`} style={{ width: `${pct}%` }} />
                     </div>
                     <div className="text-[11px] text-slate-500">Kondisi: {r.condition}</div>
                   </div>
@@ -2281,7 +2636,7 @@ function PerizinanView({ data, setData, currentUser, showToast, addLog }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h1 className="text-xl font-bold text-slate-900">Perizinan & Monitoring Kepulangan</h1><p className="text-xs text-slate-500">Alur persetujuan Musyrif & Pengasuh</p></div>
+        <div><h1 className="text-xl font-bold text-[#141946]">Perizinan & Monitoring Kepulangan</h1><p className="text-xs text-slate-500">Alur persetujuan Musyrif & Pengasuh</p></div>
         <Button size="sm" onClick={() => setModalOpen(true)}><Plus className="w-4 h-4" /> Ajukan Izin Baru</Button>
       </div>
       <div className="grid sm:grid-cols-2 gap-4">
@@ -2291,7 +2646,7 @@ function PerizinanView({ data, setData, currentUser, showToast, addLog }) {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-600"><tr><th className="p-3">Santri</th><th className="p-3">Jenis & Alasan</th><th className="p-3">Tanggal</th><th className="p-3">Status</th><th className="p-3 text-right">Aksi</th></tr></thead>
+            <thead className="bg-[#f5f7fc] text-xs uppercase text-slate-600"><tr><th className="p-3">Santri</th><th className="p-3">Jenis & Alasan</th><th className="p-3">Tanggal</th><th className="p-3">Status</th><th className="p-3 text-right">Aksi</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
               {data.leaveRequests.map(l => (
                 <tr key={l.id}>
@@ -2351,12 +2706,12 @@ function KedisiplinanView({ data, setData, showToast, addLog }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h1 className="text-xl font-bold text-slate-900">Kedisiplinan, Pembinaan & Penghargaan</h1><p className="text-xs text-slate-500">Akses dibatasi sesuai RBAC petugas berwenang</p></div>
+        <div><h1 className="text-xl font-bold text-[#141946]">Kedisiplinan, Pembinaan & Penghargaan</h1><p className="text-xs text-slate-500">Akses dibatasi sesuai RBAC petugas berwenang</p></div>
         <Button size="sm" onClick={() => setModalOpen(true)}><Plus className="w-4 h-4" /> Tambah Catatan</Button>
       </div>
       <Card className="overflow-hidden">
         <table className="w-full text-sm text-left">
-          <thead className="bg-slate-50 text-xs uppercase text-slate-600"><tr><th className="p-3">Tanggal</th><th className="p-3">Santri</th><th className="p-3">Kategori & Kejadian</th><th className="p-3">Poin</th><th className="p-3">Tindakan / Pembinaan</th></tr></thead>
+          <thead className="bg-[#f5f7fc] text-xs uppercase text-slate-600"><tr><th className="p-3">Tanggal</th><th className="p-3">Santri</th><th className="p-3">Kategori & Kejadian</th><th className="p-3">Poin</th><th className="p-3">Tindakan / Pembinaan</th></tr></thead>
           <tbody className="divide-y divide-slate-100">
             {data.violations.map(v => (
               <tr key={v.id}>
@@ -2403,12 +2758,12 @@ function KesehatanView({ data, setData, showToast }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><h1 className="text-xl font-bold text-slate-900">Kesehatan Santri & Klinik Pesantren</h1><p className="text-xs text-slate-500">Data rekam medis dilindungi RBAC</p></div>
+        <div><h1 className="text-xl font-bold text-[#141946]">Kesehatan Santri & Klinik Pesantren</h1><p className="text-xs text-slate-500">Data rekam medis dilindungi RBAC</p></div>
         <Button size="sm" onClick={() => setModalOpen(true)}><Plus className="w-4 h-4" /> Catat Kunjungan Klinik</Button>
       </div>
       <Card className="overflow-hidden">
         <table className="w-full text-sm text-left">
-          <thead className="bg-slate-50 text-xs uppercase text-slate-600"><tr><th className="p-3">Tanggal</th><th className="p-3">Santri</th><th className="p-3">Keluhan</th><th className="p-3">Penanganan</th><th className="p-3">Status</th></tr></thead>
+          <thead className="bg-[#f5f7fc] text-xs uppercase text-slate-600"><tr><th className="p-3">Tanggal</th><th className="p-3">Santri</th><th className="p-3">Keluhan</th><th className="p-3">Penanganan</th><th className="p-3">Status</th></tr></thead>
           <tbody className="divide-y divide-slate-100">
             {data.healthRecords.map(h => (
               <tr key={h.id}>
@@ -2525,7 +2880,7 @@ function KeuanganView({ data, setData, currentUser, showToast, addLog }) {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Keuangan & Pembayaran Syahriah</h1>
+          <h1 className="text-xl font-bold text-[#141946]">Keuangan & Pembayaran Syahriah</h1>
           <p className="text-xs text-slate-500">Pengelolaan tagihan, pembayaran simulasi, dan pencatatan arus kas pesantren</p>
         </div>
         {!['wali', 'santri'].includes(currentUser.id) && (
@@ -2536,7 +2891,7 @@ function KeuanganView({ data, setData, currentUser, showToast, addLog }) {
         )}
       </div>
 
-      <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 flex items-center gap-2 text-xs text-amber-800">
+      <div className="bg-amber-50 border border-[#f2dc3c] rounded-xl px-4 py-2.5 flex items-center gap-2 text-xs text-amber-800">
         <Info className="w-4 h-4 shrink-0" />
         <span><strong>Mode Prototipe – Pembayaran Simulasi</strong> (Bukan transaksi uang asli. Siap diintegrasikan ke Payment Gateway).</span>
       </div>
@@ -2550,7 +2905,7 @@ function KeuanganView({ data, setData, currentUser, showToast, addLog }) {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+            <thead className="bg-[#f5f7fc] text-xs uppercase text-slate-600">
               <tr>
                 <th className="p-3">No. Invoice</th>
                 <th className="p-3">Santri</th>
@@ -2568,7 +2923,7 @@ function KeuanganView({ data, setData, currentUser, showToast, addLog }) {
                   <td className="p-3 font-semibold">{data.students.find(s => s.id === inv.studentId)?.name}</td>
                   <td className="p-3 text-xs">{inv.title}</td>
                   <td className="p-3 text-xs font-semibold">{formatRupiah(inv.amount - (inv.discount || 0))}</td>
-                  <td className="p-3 text-xs text-emerald-700">{formatRupiah(inv.paidAmount)}</td>
+                  <td className="p-3 text-xs text-[#3b4cca]">{formatRupiah(inv.paidAmount)}</td>
                   <td className="p-3"><Badge variant={inv.status === 'Lunas' ? 'emerald' : inv.status === 'Sebagian' ? 'amber' : 'rose'}>{inv.status}</Badge></td>
                   <td className="p-3 text-right">
                     {inv.status !== 'Lunas' ? (
@@ -2586,10 +2941,10 @@ function KeuanganView({ data, setData, currentUser, showToast, addLog }) {
 
       {!['wali', 'santri'].includes(currentUser.id) && (
         <Card className="p-5">
-          <h3 className="text-sm font-semibold text-slate-900 mb-3">Catatan Pengeluaran Terbaru</h3>
+          <h3 className="text-sm font-semibold text-[#141946] mb-3">Catatan Pengeluaran Terbaru</h3>
           <div className="space-y-2">
             {data.expenses.map(ex => (
-              <div key={ex.id} className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+              <div key={ex.id} className="p-3 rounded-xl bg-[#f5f7fc] border border-slate-100 flex items-center justify-between text-xs">
                 <div>
                   <span className="font-semibold text-slate-800">{ex.category}</span> — <span className="text-slate-600">{ex.description}</span>
                   <div className="text-[11px] text-slate-400 mt-0.5">{ex.date}</div>
@@ -2684,7 +3039,7 @@ function KomunikasiView({ data, setData, currentUser, showToast, addLog, pushNot
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Komunikasi & Pengumuman</h1>
+          <h1 className="text-xl font-bold text-[#141946]">Komunikasi & Pengumuman</h1>
           <p className="text-xs text-slate-500">Siap diintegrasikan dengan WhatsApp Gateway & Email</p>
         </div>
         {!['wali', 'santri'].includes(currentUser.id) && (
@@ -2703,7 +3058,7 @@ function KomunikasiView({ data, setData, currentUser, showToast, addLog, pushNot
                 <Badge variant="emerald">{a.category}</Badge>
                 <span className="text-xs text-slate-400">{a.date} • {a.author}</span>
               </div>
-              <h3 className="font-bold text-slate-900 text-base">{a.title}</h3>
+              <h3 className="font-bold text-[#141946] text-base">{a.title}</h3>
               <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{a.content}</p>
             </Card>
           ))}
@@ -2711,17 +3066,17 @@ function KomunikasiView({ data, setData, currentUser, showToast, addLog, pushNot
 
         <Card className="p-5 h-fit">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="font-semibold text-sm text-slate-900">Riwayat Notifikasi</h3>
+            <h3 className="font-semibold text-sm text-[#141946]">Riwayat Notifikasi</h3>
             <button
               onClick={() => setData(prev => ({ ...prev, notifications: prev.notifications.map(n => ({ ...n, read: true })) }))}
-              className="text-xs text-emerald-700 hover:underline cursor-pointer"
+              className="text-xs text-[#3b4cca] hover:underline cursor-pointer"
             >
               Tandai dibaca
             </button>
           </div>
           <div className="space-y-2.5 max-h-96 overflow-y-auto">
             {data.notifications.map(n => (
-              <div key={n.id} className={`p-3 rounded-xl border text-xs ${n.read ? 'bg-slate-50 border-slate-100' : 'bg-emerald-50/70 border-emerald-200'}`}>
+              <div key={n.id} className={`p-3 rounded-xl border text-xs ${n.read ? 'bg-[#f5f7fc] border-slate-100' : 'bg-[#f4f6ff]/70 border-[#d4daf6]'}`}>
                 <div className="font-semibold text-slate-800">{n.title}</div>
                 <p className="text-slate-600 mt-0.5">{n.message}</p>
                 <div className="text-[10px] text-slate-400 mt-1">{n.date}</div>
@@ -2838,7 +3193,7 @@ function LaporanView({ data, showToast }) {
     <div className="space-y-4">
       <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Pusat Laporan & Analitik</h1>
+          <h1 className="text-xl font-bold text-[#141946]">Pusat Laporan & Analitik</h1>
           <p className="text-xs text-slate-500">Filter, preview, ekspor CSV/Excel & cetak PDF</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -2858,7 +3213,7 @@ function LaporanView({ data, showToast }) {
         <h3 className="font-bold text-base mb-3 capitalize">Preview Laporan: {reportType} ({rows.length} baris)</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-slate-50 uppercase border-b border-slate-200">
+            <thead className="bg-[#f5f7fc] uppercase border-b border-slate-200">
               <tr>{Object.keys(rows[0] || {}).slice(0, 6).map(k => <th key={k} className="p-2.5">{k}</th>)}</tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -2890,14 +3245,14 @@ function PengaturanView({ data, setData, showToast, addLog, handleResetDemo }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Pengaturan Sistem, RBAC & Audit Log</h1>
+          <h1 className="text-xl font-bold text-[#141946]">Pengaturan Sistem, RBAC & Audit Log</h1>
           <p className="text-xs text-slate-500">Konfigurasi identitas pesantren, format penomoran otomatis, dan hak akses pengguna</p>
         </div>
         <Button variant="danger" size="sm" onClick={handleResetDemo}><RefreshCw className="w-4 h-4" /> Reset Data Demo</Button>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-sm font-semibold text-slate-900 mb-4">Identitas Pesantren & Penomoran Otomatis</h3>
+        <h3 className="text-sm font-semibold text-[#141946] mb-4">Identitas Pesantren & Penomoran Otomatis</h3>
         <form onSubmit={handleSave} className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <InputField label="Nama Pesantren" value={form.institutionName} onChange={e => setForm({ ...form, institutionName: e.target.value })} />
@@ -2919,10 +3274,10 @@ function PengaturanView({ data, setData, showToast, addLog, handleResetDemo }) {
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-sm font-semibold text-slate-900 mb-3">Matriks Hak Akses (RBAC 11 Role)</h3>
+        <h3 className="text-sm font-semibold text-[#141946] mb-3">Matriks Hak Akses (RBAC 11 Role)</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-slate-50 uppercase text-slate-600 border-b border-slate-200">
+            <thead className="bg-[#f5f7fc] uppercase text-slate-600 border-b border-slate-200">
               <tr>
                 <th className="p-2.5">Role Pengguna</th>
                 <th className="p-2.5">Email Demo</th>
@@ -2966,11 +3321,11 @@ function ERDView() {
 
   return (
     <div className="space-y-4">
-      <div><h1 className="text-xl font-bold text-slate-900">Arsitektur Database & ERD Relasional</h1><p className="text-xs text-slate-500">Rancangan normalisasi PostgreSQL / Supabase untuk pengembangan produksi SIAPP</p></div>
+      <div><h1 className="text-xl font-bold text-[#141946]">Arsitektur Database & ERD Relasional</h1><p className="text-xs text-slate-500">Rancangan normalisasi PostgreSQL / Supabase untuk pengembangan produksi SIAPP</p></div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {tables.map(t => (
           <Card key={t.name} className="p-4 border-l-4 border-l-emerald-600">
-            <div className="font-mono font-bold text-sm text-emerald-800">{t.name}</div>
+            <div className="font-mono font-bold text-sm text-[#141946]">{t.name}</div>
             <p className="text-xs text-slate-500 mt-0.5">{t.desc}</p>
             <div className="mt-3 space-y-1 text-[11px] font-mono">
               <div className="text-amber-700">PK: {t.pk}</div>
